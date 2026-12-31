@@ -46,6 +46,9 @@ footer{text-align:center;background:#101c2c;color:#dbe2ea;padding:22px;font-size
 <div class="dash-card"><span>Sold Cars</span><strong id="dashSold">0</strong><small>விற்றுவிட்டது</small></div>
 <div class="dash-card"><span>Inventory Value</span><strong id="dashValue">₹0</strong><small>Available cars asking price</small></div>
 <div class="dash-card"><span>Total Enquiries</span><strong id="dashEnquiries">0</strong><small>வாடிக்கையாளர் விசாரணைகள்</small></div>
+<div class="dash-card"><span>Follow-ups Due</span><strong id="dashDue">0</strong><small>இன்று / நிலுவையில்</small></div>
+<div class="dash-card"><span>This Month Sales</span><strong id="dashMonthSales">₹0</strong><small>இந்த மாத விற்பனை</small></div>
+<div class="dash-card"><span>This Month Profit</span><strong id="dashMonthProfit">₹0</strong><small>மொத்த லாபம் (Gross)</small></div>
 </div>
 <h3 style="margin:18px 0 8px">Recent Car Listings</h3>
 <div id="dashRecent" class="dash-table-wrap"><p class="small">Car details ஏற்றப்படுகிறது...</p></div>
@@ -59,12 +62,31 @@ footer{text-align:center;background:#101c2c;color:#dbe2ea;padding:22px;font-size
 <div><label>Interested Car</label><select id="enqCar"><option value="">Select car</option></select></div>
 <div><label>Enquiry Status</label><select id="enqStatus"><option>New</option><option>Follow-up</option><option>Interested</option><option>Booked</option><option>Not Interested</option></select></div>
 </div>
-<div style="margin-top:10px"><label>Follow-up Notes</label><textarea id="enqNotes" placeholder="Customer requirement, next follow-up date, notes..."></textarea></div>
+<div class="fields" style="margin-top:10px">
+<div><label>Next Follow-up Date</label><input id="enqFollowDate" type="date"></div>
+<div><label>Advance Paid (₹)</label><input id="enqAdvance" type="number" min="0" placeholder="0"></div>
+</div>
+<div style="margin-top:10px"><label>Follow-up Notes</label><textarea id="enqNotes" placeholder="Customer requirement, call details, notes..."></textarea></div>
 <div class="actions"><button type="submit">Save Enquiry</button><button type="button" id="clearEnquiry" class="secondary">Clear</button></div>
 <p id="enqMsg" class="small"></p>
 </form>
 <h3 style="margin:18px 0 8px">Recent Customer Enquiries</h3>
 <div id="enquiryList" class="dash-table-wrap"><p class="small">Enquiries ஏற்றப்படுகிறது...</p></div>
+<hr style="border:0;border-top:1px solid #e5e9ed;margin:18px 0">
+<h3>Sold Car & Sales Entry</h3>
+<p class="small">கார் விற்ற பிறகு Sale Price, Purchase Cost மற்றும் Sold Date பதிவு செய்யுங்கள். லாபம் தானாகக் கணக்கிடப்படும்.</p>
+<form id="saleForm">
+<div class="fields">
+<div><label>Sold Car</label><select id="saleCar" required><option value="">Select sold car</option></select></div>
+<div><label>Sale Price (₹)</label><input id="salePrice" type="number" min="1" required placeholder="விற்ற விலை"></div>
+<div><label>Purchase Cost (₹)</label><input id="purchaseCost" type="number" min="0" required placeholder="வாங்கிய விலை"></div>
+<div><label>Sold Date</label><input id="soldDate" type="date" required></div>
+</div>
+<div class="actions"><button type="submit">Save Sale Details</button><button type="button" id="clearSale" class="secondary">Clear</button></div>
+<p id="saleMsg" class="small"></p>
+</form>
+<h3 style="margin:18px 0 8px">Monthly Sales Report</h3>
+<div id="salesReport" class="dash-table-wrap"><p class="small">Sales report ஏற்றப்படுகிறது...</p></div>
 </section>
 <hr style="border:0;border-top:1px solid #e5e9ed;margin:18px 0">
 <h2 id="formTitle">புதிய Car Add செய்யுங்கள்</h2><form id="carForm"><input id="carId" type="hidden">
@@ -108,6 +130,26 @@ function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&l
 function renderEnquiries(){
  if(!$("enquiryList"))return;
  $("dashEnquiries").textContent=allEnquiries.length;
+ const today=new Date().toISOString().slice(0,10);
+ $("dashDue").textContent=allEnquiries.filter(e=>e.followUpDate&&e.followUpDate<=today&&!["Booked","Advance Paid","Sold","Not Interested"].includes(e.status)).length;
+ const carOptions='<option value="">Select car</option>'+allCars.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.brand)+' '+esc(c.model)+' ('+esc(c.year)+')</option>').join("");
+ $("enqCar").innerHTML=carOptions;
+ $("enquiryList").innerHTML=allEnquiries.length?'<table class="dash-table"><thead><tr><th>Customer</th><th>Mobile</th><th>Car</th><th>Status</th><th>Follow-up</th><th>Advance</th><th>Notes</th></tr></thead><tbody>'+allEnquiries.slice(0,50).map(e=>'<tr><td>'+esc(e.name)+'</td><td><a href="tel:'+esc(e.phone)+'">'+esc(e.phone)+'</a></td><td>'+esc(e.carName||"Not selected")+'</td><td><select data-enquiry-status="'+esc(e.id)+'">'+["New","Follow-up","Interested","Booked","Advance Paid","Sold","Not Interested"].map(st=>'<option '+(e.status===st?"selected":"")+'>'+st+'</option>').join("")+'</select></td><td>'+esc(e.followUpDate||"—")+'</td><td>'+money(e.advanceAmount||0)+'</td><td>'+esc(e.notes||"")+'</td></tr>').join("")+'</tbody></table>':'<p class="small">இன்னும் Enquiry பதிவு செய்யப்படவில்லை.</p>';
+ renderSalesReport();
+}
+function renderSalesReport(){
+ if(!$("salesReport"))return;
+ const now=new Date(),month=now.toISOString().slice(0,7);
+ const sold=allCars.filter(c=>c.status==="Sold"&&c.soldDate&&c.soldDate.slice(0,7)===month);
+ const revenue=sold.reduce((n,c)=>n+Number(c.salePrice||0),0);
+ const cost=sold.reduce((n,c)=>n+Number(c.purchaseCost||0),0);
+ $("dashMonthSales").textContent=money(revenue);
+ $("dashMonthProfit").textContent=money(revenue-cost);
+ $("salesReport").innerHTML=sold.length?'<table class="dash-table"><thead><tr><th>Car</th><th>Sold Date</th><th>Sale Price</th><th>Purchase Cost</th><th>Gross Profit</th></tr></thead><tbody>'+sold.map(c=>'<tr><td>'+esc(c.brand)+' '+esc(c.model)+'</td><td>'+esc(c.soldDate)+'</td><td>'+money(c.salePrice)+'</td><td>'+money(c.purchaseCost)+'</td><td>'+money(Number(c.salePrice||0)-Number(c.purchaseCost||0))+'</td></tr>').join("")+'</tbody></table>':'<p class="small">இந்த மாதத்திற்கான விற்பனை விவரம் இன்னும் பதிவு செய்யப்படவில்லை.</p>';
+ $("saleCar").innerHTML='<option value="">Select sold car</option>'+allCars.filter(c=>c.status==="Sold").map(c=>'<option value="'+esc(c.id)+'">'+esc(c.brand)+' '+esc(c.model)+' ('+esc(c.year)+')</option>').join("");
+}
+ if(!$("enquiryList"))return;
+ $("dashEnquiries").textContent=allEnquiries.length;
  const carOptions='<option value="">Select car</option>'+allCars.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.brand)+' '+esc(c.model)+' ('+esc(c.year)+')</option>').join("");
  $("enqCar").innerHTML=carOptions;
  $("enquiryList").innerHTML=allEnquiries.length?'<table class="dash-table"><thead><tr><th>Customer</th><th>Mobile</th><th>Car</th><th>Status</th><th>Notes</th></tr></thead><tbody>'+allEnquiries.slice(0,30).map(e=>'<tr><td>'+esc(e.name)+'</td><td><a href="tel:'+esc(e.phone)+'">'+esc(e.phone)+'</a></td><td>'+esc(e.carName||"Not selected")+'</td><td><select data-enquiry-status="'+esc(e.id)+'">'+["New","Follow-up","Interested","Booked","Not Interested"].map(st=>'<option '+(e.status===st?"selected":"")+'>'+st+'</option>').join("")+'</select></td><td>'+esc(e.notes||"")+'</td></tr>').join("")+'</tbody></table>':'<p class="small">இன்னும் Enquiry பதிவு செய்யப்படவில்லை.</p>';
@@ -126,6 +168,7 @@ function renderDashboard(){
  $("dashAvailable").textContent=available.length;
  $("dashSold").textContent=sold.length;
  $("dashValue").textContent=money(value);
+ renderSalesReport();
  const recent=[...allCars].sort((a,b)=>Number(b.createdAt||b.updatedAt||0)-Number(a.createdAt||a.updatedAt||0)).slice(0,6);
  $("dashRecent").innerHTML=recent.length?'<table class="dash-table"><thead><tr><th>Car</th><th>Price</th><th>Status</th></tr></thead><tbody>'+recent.map(c=>'<tr><td>'+esc(c.brand)+' '+esc(c.model)+' ('+esc(c.year)+')</td><td>'+money(c.price)+'</td><td><span class="status-pill '+(c.status==="Sold"?"status-sold":"")+'">'+(c.status==="Sold"?"Sold":"Available")+'</span></td></tr>').join("")+'</tbody></table>':'<p class="small">இன்னும் கார்கள் சேர்க்கப்படவில்லை.</p>';
 }
@@ -147,11 +190,25 @@ $("cancelEdit").onclick=()=>{$("carForm").reset();$("carId").value="";$("formTit
 $("enquiryForm").onsubmit=async e=>{
  e.preventDefault();if(!auth?.currentUser)return;
  const selected=allCars.find(c=>c.id===$("enqCar").value);
- const data={name:$("enqName").value.trim(),phone:$("enqPhone").value.trim(),carId:selected?.id||"",carName:selected?(selected.brand+" "+selected.model):"",status:$("enqStatus").value,notes:$("enqNotes").value.trim(),createdAt:Date.now(),updatedAt:Date.now()};
+ const data={name:$("enqName").value.trim(),phone:$("enqPhone").value.trim(),carId:selected?.id||"",carName:selected?(selected.brand+" "+selected.model):"",status:$("enqStatus").value,followUpDate:$("enqFollowDate").value,advanceAmount:Number($("enqAdvance").value||0),notes:$("enqNotes").value.trim(),createdAt:Date.now(),updatedAt:Date.now()};
  try{await addDoc(collection(db,"enquiries"),data);$("enqMsg").textContent="Enquiry சேமிக்கப்பட்டது."; $("enquiryForm").reset();await loadEnquiries()}
  catch(err){$("enqMsg").textContent="Save error: "+err.message}
 };
 $("clearEnquiry").onclick=()=>{$("enquiryForm").reset();$("enqMsg").textContent=""};
+$("saleForm").onsubmit=async e=>{
+ e.preventDefault();if(!auth?.currentUser)return;
+ const id=$("saleCar").value;
+ if(!id){$("saleMsg").textContent="முதலில் ஒரு Car-ஐ Mark Sold செய்யுங்கள்.";return}
+ const salePrice=Number($("salePrice").value),purchaseCost=Number($("purchaseCost").value);
+ if(salePrice<=0||purchaseCost<0){$("saleMsg").textContent="விலை விவரங்களைச் சரிபார்க்கவும்.";return}
+ try{
+  await updateDoc(doc(db,"cars",id),{status:"Sold",salePrice,purchaseCost,soldDate:$("soldDate").value,updatedAt:Date.now()});
+  $("saleMsg").textContent="விற்பனை விவரம் சேமிக்கப்பட்டது.";
+  $("saleForm").reset();await loadCars();
+ }catch(err){$("saleMsg").textContent="Save error: "+err.message}
+};
+$("clearSale").onclick=()=>{$("saleForm").reset();$("saleMsg").textContent=""};
+
 $("enquiryList").onchange=async e=>{
  const id=e.target.dataset.enquiryStatus;if(!id)return;
  try{await updateDoc(doc(db,"enquiries",id),{status:e.target.value,updatedAt:Date.now()});const item=allEnquiries.find(x=>x.id===id);if(item)item.status=e.target.value;renderEnquiries()}
