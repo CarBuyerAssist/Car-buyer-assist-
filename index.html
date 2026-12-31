@@ -19,6 +19,20 @@ input,select,textarea{width:100%;padding:11px;border:1px solid #cbd3dc;border-ra
 .dash-table-wrap{overflow-x:auto}
 .dash-table{width:100%;border-collapse:collapse;font-size:13px}
 .dash-table th,.dash-table td{text-align:left;padding:10px;border-bottom:1px solid #e6ebf0;white-space:nowrap}
+@media(max-width:600px){
+ #enquiryList .enquiry-table{width:100%;table-layout:fixed;font-size:12px}
+ #enquiryList .enquiry-table th,#enquiryList .enquiry-table td{padding:7px 4px;white-space:normal;overflow-wrap:anywhere}
+ #enquiryList .enquiry-table th:nth-child(5),#enquiryList .enquiry-table td:nth-child(5),
+ #enquiryList .enquiry-table th:nth-child(6),#enquiryList .enquiry-table td:nth-child(6),
+ #enquiryList .enquiry-table th:nth-child(7),#enquiryList .enquiry-table td:nth-child(7){display:none}
+ #enquiryList .enquiry-table th:nth-child(1),#enquiryList .enquiry-table td:nth-child(1){width:22%}
+ #enquiryList .enquiry-table th:nth-child(2),#enquiryList .enquiry-table td:nth-child(2){width:19%}
+ #enquiryList .enquiry-table th:nth-child(3),#enquiryList .enquiry-table td:nth-child(3){width:25%}
+ #enquiryList .enquiry-table th:nth-child(4),#enquiryList .enquiry-table td:nth-child(4){width:17%}
+ #enquiryList .enquiry-table th:nth-child(8),#enquiryList .enquiry-table td:nth-child(8){width:17%}
+ #enquiryList .enquiry-table td:nth-child(4) select{min-width:0;width:100%;padding:5px 2px;font-size:11px}
+ #enquiryList .enquiry-table td:nth-child(8) button{padding:7px 5px!important;font-size:11px!important}
+}
 .status-pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#e5f4eb;color:#17643a;font-size:11px;font-weight:700}
 .status-sold{background:#fdeaea;color:#a12a2a}
 footer{text-align:center;background:#101c2c;color:#dbe2ea;padding:22px;font-size:13px}
@@ -134,7 +148,7 @@ function renderEnquiries(){
  $("dashDue").textContent=allEnquiries.filter(e=>e.followUpDate&&e.followUpDate<=today&&!["Booked","Advance Paid","Sold","Not Interested"].includes(e.status)).length;
  const carOptions='<option value="">Select car</option>'+allCars.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.brand)+' '+esc(c.model)+' ('+esc(c.year)+')</option>').join("");
  $("enqCar").innerHTML=carOptions;
- $("enquiryList").innerHTML=allEnquiries.length?'<table class="dash-table"><thead><tr><th>Customer</th><th>Mobile</th><th>Car</th><th>Status</th><th>Follow-up</th><th>Advance</th><th>Notes</th><th>Action</th></tr></thead><tbody>'+allEnquiries.slice(0,50).map(e=>'<tr><td>'+esc(e.name)+'</td><td><a href="tel:'+esc(e.phone)+'">'+esc(e.phone)+'</a></td><td>'+esc(e.carName||"Not selected")+'</td><td><select data-enquiry-status="'+esc(e.id)+'">'+["New","Follow-up","Interested","Booked","Advance Paid","Sold","Not Interested"].map(st=>'<option '+(e.status===st?"selected":"")+'>'+st+'</option>').join("")+'</select></td><td>'+esc(e.followUpDate||"—")+'</td><td>'+money(e.advanceAmount||0)+'</td><td>'+esc(e.notes||"")+'</td><td><button type="button" class="danger" data-delete-enquiry="'+esc(e.id)+'" style="padding:7px 10px;font-size:12px">Delete</button></td></tr>').join("")+'</tbody></table>':'<p class="small">இன்னும் Enquiry பதிவு செய்யப்படவில்லை.</p>';
+ $("enquiryList").innerHTML=allEnquiries.length?'<table class="dash-table enquiry-table"><thead><tr><th>Customer</th><th>Mobile</th><th>Car</th><th>Status</th><th>Follow-up</th><th>Advance</th><th>Notes</th><th>Action</th></tr></thead><tbody>'+allEnquiries.slice(0,50).map(e=>'<tr><td>'+esc(e.name)+'</td><td><a href="tel:'+esc(e.phone)+'">'+esc(e.phone)+'</a></td><td>'+esc(e.carName||"Not selected")+'</td><td><select data-enquiry-status="'+esc(e.id)+'">'+["New","Follow-up","Interested","Booked","Advance Paid","Sold","Not Interested"].map(st=>'<option '+(e.status===st?"selected":"")+'>'+st+'</option>').join("")+'</select></td><td>'+esc(e.followUpDate||"—")+'</td><td>'+money(e.advanceAmount||0)+'</td><td>'+esc(e.notes||"")+'</td><td><button type="button" class="danger" data-delete-enquiry="'+esc(e.id)+'" style="padding:7px 10px;font-size:12px">Delete</button></td></tr>').join("")+'</tbody></table>':'<p class="small">இன்னும் Enquiry பதிவு செய்யப்படவில்லை.</p>';
  renderSalesReport();
 }
 function renderSalesReport(){
