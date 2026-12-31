@@ -2,6 +2,8 @@
 <html lang="ta"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CAR BUYER ASSIST | Salem Used Cars</title>
 <style>
+body.landing-locked nav .brand,body.landing-locked nav>a,body.landing-locked .hero>*:not(.hero-cta),body.landing-locked footer{display:none!important}body.landing-locked header{min-height:430px;display:flex;flex-direction:column;justify-content:center}body.landing-locked .hero{margin:0 auto;text-align:center}body.landing-locked .hero-cta{font-size:clamp(18px,4vw,24px);padding:18px 34px;letter-spacing:.8px;box-shadow:0 5px 0 #8e1010,0 12px 24px #0008}
+
 *{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Tamil",sans-serif;background:#f3f5f7;color:#182333;line-height:1.5}
 header{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(90deg,rgba(4,13,25,.94) 0%,rgba(4,13,25,.72) 43%,rgba(4,13,25,.10) 100%),url("https://images.unsplash.com/photo-1561444634-5692fe531a29?auto=format&fit=crop&w=2000&q=88") center 58%/cover no-repeat;color:white;padding:26px 18px 54px;min-height:500px}
 nav,.wrap{max-width:1050px;margin:auto}nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;min-height:58px}nav .brand{grid-column:2;grid-row:1;justify-self:center;text-align:center;font-weight:1000;letter-spacing:1.2px;font-size:clamp(25px,4.5vw,38px);line-height:1.1;color:#fff;-webkit-text-stroke:.6px rgba(255,255,255,.45);text-shadow:1px 1px 0 #b9c3cf,2px 2px 0 #8995a3,3px 3px 0 #657181,4px 4px 0 #3e4a59,5px 6px 12px rgba(0,0,0,.85),0 0 16px rgba(255,255,255,.18)}.brand b{color:#ffc12e;text-shadow:1px 1px 0 #c88b00,2px 2px 0 #956400,3px 3px 0 #654300,4px 5px 10px rgba(0,0,0,.9)}nav a.btn{grid-column:3;grid-row:1;justify-self:end}
@@ -37,9 +39,9 @@ input,select,textarea{width:100%;padding:11px;border:1px solid #cbd3dc;border-ra
 .status-pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#e5f4eb;color:#17643a;font-size:11px;font-weight:700}
 .status-sold{background:#fdeaea;color:#a12a2a}
 footer{text-align:center;background:#101c2c;color:#dbe2ea;padding:22px;font-size:13px}
-@media(max-width:600px){header{min-height:470px;padding:20px 14px 38px;background-position:60% center}.hero{margin:92px 0 0}.hero h1{font-size:clamp(30px,8vw,42px);max-width:95%}.hero p{max-width:90%;font-size:14px}.hero .hero-kicker{font-size:11px;letter-spacing:.7px}nav .brand{font-size:clamp(18px,5vw,25px);letter-spacing:.4px}nav .btn{padding:8px 9px;font-size:11px}}\n</style></head><body>
+@media(max-width:600px){header{min-height:470px;padding:20px 14px 38px;background-position:60% center}.hero{margin:92px 0 0}.hero h1{font-size:clamp(30px,8vw,42px);max-width:95%}.hero p{max-width:90%;font-size:14px}.hero .hero-kicker{font-size:11px;letter-spacing:.7px}nav .brand{font-size:clamp(18px,5vw,25px);letter-spacing:.4px}nav .btn{padding:8px 9px;font-size:11px}}\n</style></head><body class="landing-locked">
 <header><nav><div class="brand">CAR <b>BUYER</b> ASSIST</div><a class="btn" href="https://wa.me/916374316334">WhatsApp</a></nav>
-<div class="hero"><div class="hero-kicker">PREOWNED CARS&nbsp; | &nbsp;VERIFIED&nbsp; | &nbsp;BEST DEALS</div><div class="hero-location">📍 SALEM, TAMIL NADU</div><h1>Find Your Used Cars in Salem</h1><p>உங்கள் Budget-க்கு ஏற்ற Preowned Car-ஐ தேர்வு செய்யுங்கள். நம்பிக்கையுடன் தேடுங்கள், நேரடியாக விசாரியுங்கள்.</p><a class="hero-cta" id="viewCarsBtn" href="#buyerDetails">VIEW CARS&nbsp; →</a></div></header>
+<div class="hero"><div class="hero-kicker">PREOWNED CARS&nbsp; | &nbsp;VERIFIED&nbsp; | &nbsp;BEST DEALS</div><div class="hero-location">📍 SALEM, TAMIL NADU</div><h1>Find Your Used Cars in Salem</h1><p>உங்கள் Budget-க்கு ஏற்ற Preowned Car-ஐ தேர்வு செய்யுங்கள். நம்பிக்கையுடன் தேடுங்கள், நேரடியாக விசாரியுங்கள்.</p><a class="hero-cta" id="viewCarsBtn" href="#buyerDetails">SHOW YOUR CARS&nbsp; →</a></div></header>
 <main class="wrap hidden" id="buyerDetails">
 <section class="panel"><h2>Budget அடிப்படையில் Car தேடுங்கள்</h2><div class="filters">
 <div><label>Minimum Budget (₹)</label><input id="minBudget" type="number" placeholder="0"></div>
@@ -248,6 +250,6 @@ if(sold){await updateDoc(doc(db,"cars",sold),{status:"Sold"});await loadCars()}}
 ["minBudget","maxBudget","search","fuelFilter","transmissionFilter"].forEach(id=>$(id).addEventListener("input",render));
 ["crmSearch","crmStatus","crmDue"].forEach(id=>$(id).addEventListener("input",renderEnquiries));
 $("backupBtn").onclick=()=>{if(!auth?.currentUser){$("backupMsg").textContent="Admin login தேவை.";return}const payload={exportedAt:new Date().toISOString(),project:"CAR BUYER ASSIST",cars:allCars,enquiries:allEnquiries};const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="car-buyer-assist-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);$("backupMsg").textContent="Backup download தொடங்கியது. கோப்பை பாதுகாப்பாக வைத்துக்கொள்ளுங்கள்."};
-const viewCarsBtn=document.getElementById("viewCarsBtn");viewCarsBtn?.addEventListener("click",e=>{e.preventDefault();const details=document.getElementById("buyerDetails");details.classList.remove("hidden");details.scrollIntoView({behavior:"smooth",block:"start"});});
+const viewCarsBtn=document.getElementById("viewCarsBtn");viewCarsBtn?.addEventListener("click",e=>{e.preventDefault();document.body.classList.remove("landing-locked");const details=document.getElementById("buyerDetails");details.classList.remove("hidden");details.scrollIntoView({behavior:"smooth",block:"start"});});
 loadCars();
 </script></body></html>
