@@ -124,7 +124,7 @@ footer{background:var(--deep);color:#dbe6ef}
 @media(max-width:380px){.cards{grid-template-columns:1fr}.premium-nav .brand{font-size:16px}}
 
 
-#availableCars[hidden]{display:none!important}#availableCars:not([hidden]){display:block!important}.hero-copy #openAvailableCars{border:0;cursor:pointer}.market-tools{display:grid;grid-template-columns:1.5fr 1fr auto auto;gap:10px;margin:12px 0 18px}.market-tools button{white-space:nowrap}.car-photo{position:relative}.car-photo>img{display:block;width:100%;height:180px;object-fit:cover;background:#e5e9ed}.verified-badge,.new-badge{position:absolute;top:10px;left:10px;background:#087f78;color:#fff;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:900}.new-badge{left:auto;right:10px;background:#e99b18}.photo-count{font-size:12px;color:#087f78;font-weight:800;margin-top:6px}.compare-bar{background:#e8f6f5;border:1px solid #9ed8d2;border-radius:14px;padding:14px;margin:12px 0}.compare-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0}.compare-grid>div{background:white;border-radius:9px;padding:10px;font-size:12px}
+#availableCars[hidden]{display:none!important}#availableCars:not([hidden]){display:block!important}#availableCars{width:100%;min-height:200px;scroll-margin-top:18px}.hero-copy #openAvailableCars{border:0;cursor:pointer}.market-tools{display:grid;grid-template-columns:1.5fr 1fr auto auto;gap:10px;margin:12px 0 18px}.market-tools button{white-space:nowrap}.car-photo{position:relative}.car-photo>img{display:block;width:100%;height:180px;object-fit:cover;background:#e5e9ed}.verified-badge,.new-badge{position:absolute;top:10px;left:10px;background:#087f78;color:#fff;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:900}.new-badge{left:auto;right:10px;background:#e99b18}.photo-count{font-size:12px;color:#087f78;font-weight:800;margin-top:6px}.compare-bar{background:#e8f6f5;border:1px solid #9ed8d2;border-radius:14px;padding:14px;margin:12px 0}.compare-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0}.compare-grid>div{background:white;border-radius:9px;padding:10px;font-size:12px}
 @media(max-width:650px){.market-tools{grid-template-columns:1fr 1fr}.market-tools input{grid-column:1/-1}.car-photo>img{height:130px}}
 </style></head><body>
 <header class="premium-header">
@@ -138,7 +138,7 @@ footer{background:var(--deep);color:#dbe6ef}
  <h1>Find Your Perfect<br><em>Used Car</em></h1>
  <div class="hero-location">📍 TAMIL NADU</div>
  <p>நம்பகமான, விவரமான ஆய்வுடன் கூடிய தரமான பயன்படுத்தப்பட்ட கார்கள் – சிறந்த விலையில்!</p>
- <a class="hero-cta" id="openAvailableCars" href="#availableCars" role="button">AVAILABLE CARS&nbsp; →</a></div>
+ <a class="hero-cta" id="openAvailableCars" href="#availableCars" role="button" onclick="var s=document.getElementById('availableCars');if(s){s.hidden=false;s.removeAttribute('hidden');s.style.display='block';}">AVAILABLE CARS&nbsp; →</a></div>
 </div>
 
 </header>
