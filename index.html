@@ -100,9 +100,51 @@ footer{background:var(--navy);padding:28px 18px}
 }
 @media(max-width:390px){.cards{grid-template-columns:1fr}}
 
+
+/* Full visual rebuild: marketplace layout */
+:root{--deep:#071e36;--deep2:#0b2d4b;--teal:#00aa9b;--teal-dark:#087d76;--paper:#f4f7fa;--ink:#13253a}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,"Noto Sans Tamil",sans-serif}
+.premium-header{position:relative;min-height:530px;padding:18px 24px 75px;color:#fff;background:linear-gradient(90deg,rgba(3,19,37,.97) 0%,rgba(3,19,37,.82) 40%,rgba(3,19,37,.12) 100%),url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2000&q=90") center 54%/cover no-repeat;overflow:visible}
+.premium-nav{max-width:1240px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:64px}
+.premium-nav .brand{color:white;text-decoration:none;font-weight:1000;font-size:clamp(20px,2.6vw,31px);white-space:nowrap;letter-spacing:-.7px}
+.premium-nav .brand b{color:#24d8c8}.brand-mark{font-size:32px;color:#fff}
+.main-links{display:flex;align-items:center;gap:22px}.main-links a{color:#fff;text-decoration:none;font-size:14px;font-weight:700}.main-links a:hover{color:#31dfce}
+.premium-nav .nav-actions{display:flex;gap:8px;align-items:center}.premium-nav .btn{font-size:12px;padding:10px 14px;border-radius:24px;color:white;border:1px solid #ffffff88;background:transparent}.premium-nav .whatsapp-nav{background:#08a879;border-color:#08a879}
+.premium-hero{max-width:1240px;margin:70px auto 0;min-height:270px}.hero-copy{max-width:550px}.hero-copy .hero-kicker{color:#25d6c6;font-size:14px;font-weight:900;letter-spacing:1px}.hero-copy h1{font-size:clamp(42px,5.6vw,68px);line-height:.98;margin:18px 0 12px;color:#fff;text-shadow:0 3px 18px #0008}.hero-copy h1 em{font-style:normal;color:#26d7c7}.hero-copy .hero-location{display:inline-block;margin:5px 0 8px;padding:5px 18px;border-radius:30px;background:white;color:#10263e;font-weight:900}.hero-copy p{font-size:17px;max-width:490px;color:#f0f6fa}.hero-copy .hero-cta{display:inline-block;margin-top:8px;padding:12px 22px;border-radius:30px;background:var(--teal);color:white;text-decoration:none;font-weight:900}
+.hero-search{max-width:1120px;margin:20px auto -115px;position:relative;z-index:3;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:14px;align-items:end;padding:18px 22px;background:#fff;border:1px solid #e4ebf1;border-radius:18px;box-shadow:0 16px 35px #061b3030;color:var(--ink)}
+.hero-search label{display:block;font-size:13px;font-weight:800;margin-bottom:6px}.hero-search input,.hero-search select{height:44px;border:1px solid #d3dde7;border-radius:9px;padding:10px;width:100%;font:inherit}.hero-search button{height:44px;border-radius:25px;padding:0 24px;background:var(--teal-dark);color:white;font-weight:900;white-space:nowrap}
+.trust-strip{max-width:1240px;margin:132px auto 24px;padding:18px 12px;display:flex;justify-content:space-between;gap:12px;background:#fff;border-radius:14px;box-shadow:0 6px 24px #102b4510}
+.trust-strip>div{display:flex;align-items:center;gap:12px;padding:4px 16px;border-right:1px solid #dce4ec;flex:1}.trust-strip>div:last-child{border:0}.trust-strip b{font-size:27px;color:var(--teal-dark)}.trust-strip strong,.trust-strip small{display:block}.trust-strip strong{font-size:13px}.trust-strip small{font-size:11px;color:#657386}
+.wrap{max-width:1240px;padding:0 18px 40px}.wrap>section h2{font-size:28px;margin:8px 0 16px}.panel{border-radius:17px;border:1px solid #e4ebf1;box-shadow:0 8px 25px #102b4510;padding:20px}
+#buyerDetails>.panel:first-child{margin-top:0}
+.cards{grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:16px}.car{border-radius:16px;border:1px solid #e0e7ee;box-shadow:0 7px 22px #112c4710}.car img{height:175px}.car .body{padding:14px}.price{color:#087f78}.btn,button{background:var(--teal-dark);color:#fff;border-radius:9px}.secondary{background:#e8f0f3;color:#143748}.danger{background:#c83d4b}
+footer{background:var(--deep);color:#dbe6ef}
+@media(max-width:950px){.main-links{gap:11px}.main-links a{font-size:12px}.premium-nav{flex-wrap:wrap}.hero-search{margin-left:18px;margin-right:18px}.trust-strip{margin-left:18px;margin-right:18px}}
+@media(max-width:700px){.premium-header{padding:12px 14px 55px;min-height:600px;background-position:62% center}.premium-nav{gap:8px;justify-content:space-between}.premium-nav .brand{font-size:18px}.brand-mark{font-size:22px}.main-links{order:3;width:100%;overflow:auto;justify-content:space-between;padding:8px 0}.main-links a{white-space:nowrap;font-size:11px}.premium-nav .nav-actions{gap:5px}.premium-nav .btn{font-size:10px;padding:7px 9px}.premium-hero{margin:65px 0 0;min-height:270px}.hero-copy h1{font-size:43px}.hero-copy p{font-size:14px;max-width:90%}.hero-copy .hero-kicker{font-size:10px}.hero-search{grid-template-columns:1fr 1fr;margin:12px 0 -115px;padding:14px;gap:10px}.hero-search>div:nth-child(3){grid-column:1/-1}.hero-search button{grid-column:1/-1;width:100%}.trust-strip{margin:132px 10px 20px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:12px}.trust-strip>div{padding:8px;border:0}.trust-strip b{font-size:21px}.trust-strip strong{font-size:11px}.trust-strip small{font-size:10px}.wrap{padding:0 12px 30px}.wrap>section h2{font-size:23px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.car img{height:125px}.car .body{padding:9px}.car h3{font-size:14px}.price{font-size:18px}.meta{font-size:10px}.car .actions .btn{font-size:10px;padding:7px 8px}}
+@media(max-width:380px){.cards{grid-template-columns:1fr}.premium-nav .brand{font-size:16px}}
+
 </style></head><body>
-<header><nav><div class="brand">CAR <b>BUYER</b> ASSIST</div><div class="nav-actions"><a class="btn" href="https://wa.me/916374316334">WhatsApp</a><a id="adminLoginTop" href="#adminLoginPanel">ADMIN LOGIN</a></div></nav>
-<div class="hero"><div class="hero-kicker">PREOWNED CARS&nbsp; | &nbsp;VERIFIED&nbsp; | &nbsp;BEST DEALS</div><div class="hero-location">📍 TAMIL NADU</div><h1>Find Your Used Cars</h1><p>உங்கள் பட்ஜெட்டிற்கு ஏற்ற தரமான Pre-Owned கார்களை எளிதாகத் தேடுங்கள். ஒவ்வொரு காரின் விவரங்களையும் சரிபார்த்து, உங்களுக்கு ஏற்ற சிறந்த டீலைத் தேர்வு செய்யுங்கள். மேலும் விவரங்களுக்கு நேரடியாக WhatsApp மூலம் தொடர்பு கொள்ளுங்கள்.</p><a class="hero-cta" id="viewCarsBtn" href="#buyerDetails">SHOW YOUR CARS&nbsp; →</a></div></header>
+<header class="premium-header">
+<nav class="premium-nav">
+ <a class="brand" href="#"><span class="brand-mark">⌁</span> CAR <b>BUYER</b> ASSIST</a>
+ <div class="main-links"><a href="#">Home</a><a href="#carList">Cars</a><a href="#inspectionSupport">Inspection</a><a href="#sellCar">Sell Your Car</a><a href="#services">Services</a><a href="#about">About</a></div>
+ <div class="nav-actions"><a class="btn admin-nav" id="adminLoginTop" href="#adminLoginPanel">Admin Login</a><a class="btn whatsapp-nav" href="https://wa.me/916374316334">WhatsApp</a></div>
+</nav>
+<div class="hero premium-hero">
+ <div class="hero-copy"><div class="hero-kicker">PREOWNED CARS&nbsp; | &nbsp;VERIFIED&nbsp; | &nbsp;BEST DEALS</div>
+ <h1>Find Your Perfect<br><em>Used Car</em></h1>
+ <div class="hero-location">📍 TAMIL NADU</div>
+ <p>நம்பகமான, விவரமான ஆய்வுடன் கூடிய தரமான பயன்படுத்தப்பட்ட கார்கள் – சிறந்த விலையில்!</p>
+ <a class="hero-cta" href="#carList">Explore Available Cars&nbsp; →</a></div>
+</div>
+<div class="hero-search">
+ <div><label>Brand / Model</label><input id="heroSearch" placeholder="Search Hyundai, Swift..."></div>
+ <div><label>Maximum Budget</label><select id="heroBudget"><option value="">Any Budget</option><option value="300000">Under ₹3 Lakh</option><option value="500000">Under ₹5 Lakh</option><option value="800000">Under ₹8 Lakh</option><option value="1200000">Under ₹12 Lakh</option><option value="2000000">Under ₹20 Lakh</option></select></div>
+ <div><label>District / Town</label><input id="heroDistrict" placeholder="Enter district / town"></div>
+ <button type="button" id="heroSearchBtn">⌕ &nbsp; Search Cars</button>
+</div>
+</header>
+<section class="trust-strip" id="services"><div><b>✓</b><span><strong>Verified Cars</strong><small>Quality Checked</small></span></div><div><b>▤</b><span><strong>Inspection Support</strong><small>Pre-Buy Inspection</small></span></div><div><b>▧</b><span><strong>Transparent Details</strong><small>No Hidden Information</small></span></div><div><b>₹</b><span><strong>Best Deals</strong><small>Value for Your Money</small></span></div><div><b>♧</b><span><strong>Buy with Confidence</strong><small>Expert Assistance</small></span></div></section>
 <main class="wrap" id="buyerDetails">
 <section class="panel"><h2>Budget அடிப்படையில் Car தேடுங்கள்</h2><div class="filters">
 <div><label>Minimum Budget (₹)</label><input id="minBudget" type="number" placeholder="0"></div>
@@ -110,7 +152,7 @@ footer{background:var(--navy);padding:28px 18px}
 <div><label>Brand / Model</label><input id="search" placeholder="Maruti, Swift..."></div>
 <div><label>Fuel</label><select id="fuelFilter"><option value="">All</option><option>Petrol</option><option>Diesel</option><option>CNG</option><option>Electric</option></select></div><div><label>Transmission</label><select id="transmissionFilter"><option value="">All</option><option>Manual</option><option>Automatic</option></select></div>
 </div><p class="small">Budget-ஐ ரூபாயில் உள்ளிடவும். உதாரணம்: ₹5 லட்சம் = 500000. CAR BUYER ASSIST மூலம் நேரடியாக நிர்வகிக்கப்படும் கார் Listing-கள் மட்டுமே.</p><div class="actions"><a class="btn" href="#carList">Available Cars பார்க்க</a><a class="btn" href="https://wa.me/916374316334?text=வணக்கம்%20CAR%20BUYER%20ASSIST%2C%20கார்%20வாங்க%20உதவி%20தேவை." target="_blank" rel="noopener">WhatsApp மூலம் உதவி பெற</a></div></section>
-<section><h2>Available Cars</h2><div id="carList" class="cards"><p>Car listings ஏற்றப்படுகிறது...</p></div></section>
+<section id="availableCars"><h2>Available Used Cars</h2><div id="carList" class="cards"><p>Car listings ஏற்றப்படுகிறது...</p></div></section>
 <section class="panel" id="adminLoginPanel"><h2>Admin Login</h2><p class="small">இந்த பகுதி Admin பயன்பாட்டிற்கு மட்டும்.</p>
 <div id="loginBox"><div class="fields"><div><label>Admin Email</label><input id="email" type="email" autocomplete="username"></div><div><label>Password</label><input id="password" type="password" autocomplete="current-password"></div></div><button id="loginBtn" style="margin-top:12px">Login</button><p id="loginMsg" class="small"></p></div>
 <div id="adminBox" class="hidden"><p id="adminWelcome"></p><button id="logoutBtn" class="secondary">Logout</button>
@@ -168,7 +210,7 @@ footer{background:var(--navy);padding:28px 18px}
 <div id="salesReport" class="dash-table-wrap"><p class="small">Sales report ஏற்றப்படுகிறது...</p></div>
 </section>
 <hr style="border:0;border-top:1px solid #e5e9ed;margin:18px 0">
-<h2 id="formTitle">புதிய Car Add செய்யுங்கள்</h2><form id="carForm"><input id="carId" type="hidden">
+<h2 id="formTitle">புதிய Car Add செய்யுங்கள்</h2><form id="carForm" id="sellCar"><input id="carId" type="hidden">
 <div class="fields">
 <div><label>Brand</label><input id="brand" required placeholder="Hyundai"></div>
 <div><label>Model / Variant</label><input id="model" required placeholder="Creta SX"></div>
@@ -281,7 +323,22 @@ $("saleForm").onsubmit=async e=>{
  try{
   await updateDoc(doc(db,"cars",id),{status:"Sold",salePrice,purchaseCost,soldDate:$("soldDate").value,updatedAt:Date.now()});
   $("saleMsg").textContent="விற்பனை விவரம் சேமிக்கப்பட்டது.";
-  $("saleForm").reset();await loadCars();
+  $("saleForm").reset();await 
+const heroSearchBtn=document.getElementById("heroSearchBtn");
+heroSearchBtn?.addEventListener("click",()=>{
+ const term=document.getElementById("heroSearch").value.trim();
+ const budget=document.getElementById("heroBudget").value;
+ const district=document.getElementById("heroDistrict").value.trim();
+ document.getElementById("search").value=term;
+ document.getElementById("maxBudget").value=budget;
+ document.getElementById("locationFilter")?.value;
+ if(district){document.getElementById("search").value=(term+" "+district).trim();}
+ render();
+ document.getElementById("availableCars")?.scrollIntoView({behavior:"smooth"});
+});
+document.getElementById("heroSearch")?.addEventListener("keydown",e=>{if(e.key==="Enter")heroSearchBtn.click()});
+
+loadCars();
  }catch(err){$("saleMsg").textContent="Save error: "+err.message}
 };
 $("clearSale").onclick=()=>{$("saleForm").reset();$("saleMsg").textContent=""};
