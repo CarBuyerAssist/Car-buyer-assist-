@@ -49,12 +49,12 @@ import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from
 import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 // Firebase Console -> Project settings -> Your apps -> Web app: replace values below.
 const firebaseConfig = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-  projectId: "PASTE_PROJECT_ID",
-  storageBucket: "PASTE_PROJECT_ID.appspot.com",
-  messagingSenderId: "PASTE_MESSAGING_SENDER_ID",
-  appId: "PASTE_APP_ID"
+  apiKey: "AIzaSyC2qSykS1OjhYhTpewdXmt2qpZLmBFwMyY",
+  authDomain: "car--buyer--assist.firebaseapp.com",
+  projectId: "car--buyer--assist",
+  storageBucket: "car--buyer--assist.firebasestorage.app",
+  messagingSenderId: "851544575235",
+  appId: "1:851544575235:web:54496098054ce0c186ad36"
 };
 const configured = !Object.values(firebaseConfig).some(v=>String(v).startsWith("PASTE_"));
 let db=null,auth=null,allCars=[];
