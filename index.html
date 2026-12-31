@@ -130,7 +130,7 @@ function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&l
 function renderEnquiries(){
  if(!$("enquiryList"))return;
  $("dashEnquiries").textContent=allEnquiries.length;
- const today=new Date().toISOString().slice(0,10);
+ const nowLocal=new Date();const today=nowLocal.getFullYear()+"-"+String(nowLocal.getMonth()+1).padStart(2,"0")+"-"+String(nowLocal.getDate()).padStart(2,"0");
  $("dashDue").textContent=allEnquiries.filter(e=>e.followUpDate&&e.followUpDate<=today&&!["Booked","Advance Paid","Sold","Not Interested"].includes(e.status)).length;
  const carOptions='<option value="">Select car</option>'+allCars.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.brand)+' '+esc(c.model)+' ('+esc(c.year)+')</option>').join("");
  $("enqCar").innerHTML=carOptions;
