@@ -134,7 +134,7 @@ function renderEnquiries(){
  $("dashDue").textContent=allEnquiries.filter(e=>e.followUpDate&&e.followUpDate<=today&&!["Booked","Advance Paid","Sold","Not Interested"].includes(e.status)).length;
  const carOptions='<option value="">Select car</option>'+allCars.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.brand)+' '+esc(c.model)+' ('+esc(c.year)+')</option>').join("");
  $("enqCar").innerHTML=carOptions;
- $("enquiryList").innerHTML=allEnquiries.length?'<table class="dash-table"><thead><tr><th>Customer</th><th>Mobile</th><th>Car</th><th>Status</th><th>Follow-up</th><th>Advance</th><th>Notes</th></tr></thead><tbody>'+allEnquiries.slice(0,50).map(e=>'<tr><td>'+esc(e.name)+'</td><td><a href="tel:'+esc(e.phone)+'">'+esc(e.phone)+'</a></td><td>'+esc(e.carName||"Not selected")+'</td><td><select data-enquiry-status="'+esc(e.id)+'">'+["New","Follow-up","Interested","Booked","Advance Paid","Sold","Not Interested"].map(st=>'<option '+(e.status===st?"selected":"")+'>'+st+'</option>').join("")+'</select></td><td>'+esc(e.followUpDate||"—")+'</td><td>'+money(e.advanceAmount||0)+'</td><td>'+esc(e.notes||"")+'</td></tr>').join("")+'</tbody></table>':'<p class="small">இன்னும் Enquiry பதிவு செய்யப்படவில்லை.</p>';
+ $("enquiryList").innerHTML=allEnquiries.length?'<table class="dash-table"><thead><tr><th>Customer</th><th>Mobile</th><th>Car</th><th>Status</th><th>Follow-up</th><th>Advance</th><th>Notes</th><th>Action</th></tr></thead><tbody>'+allEnquiries.slice(0,50).map(e=>'<tr><td>'+esc(e.name)+'</td><td><a href="tel:'+esc(e.phone)+'">'+esc(e.phone)+'</a></td><td>'+esc(e.carName||"Not selected")+'</td><td><select data-enquiry-status="'+esc(e.id)+'">'+["New","Follow-up","Interested","Booked","Advance Paid","Sold","Not Interested"].map(st=>'<option '+(e.status===st?"selected":"")+'>'+st+'</option>').join("")+'</select></td><td>'+esc(e.followUpDate||"—")+'</td><td>'+money(e.advanceAmount||0)+'</td><td>'+esc(e.notes||"")+'</td><td><button type="button" class="danger" data-delete-enquiry="'+esc(e.id)+'" style="padding:7px 10px;font-size:12px">Delete</button></td></tr>').join("")+'</tbody></table>':'<p class="small">இன்னும் Enquiry பதிவு செய்யப்படவில்லை.</p>';
  renderSalesReport();
 }
 function renderSalesReport(){
@@ -147,12 +147,6 @@ function renderSalesReport(){
  $("dashMonthProfit").textContent=money(revenue-cost);
  $("salesReport").innerHTML=sold.length?'<table class="dash-table"><thead><tr><th>Car</th><th>Sold Date</th><th>Sale Price</th><th>Purchase Cost</th><th>Gross Profit</th></tr></thead><tbody>'+sold.map(c=>'<tr><td>'+esc(c.brand)+' '+esc(c.model)+'</td><td>'+esc(c.soldDate)+'</td><td>'+money(c.salePrice)+'</td><td>'+money(c.purchaseCost)+'</td><td>'+money(Number(c.salePrice||0)-Number(c.purchaseCost||0))+'</td></tr>').join("")+'</tbody></table>':'<p class="small">இந்த மாதத்திற்கான விற்பனை விவரம் இன்னும் பதிவு செய்யப்படவில்லை.</p>';
  $("saleCar").innerHTML='<option value="">Select sold car</option>'+allCars.filter(c=>c.status==="Sold").map(c=>'<option value="'+esc(c.id)+'">'+esc(c.brand)+' '+esc(c.model)+' ('+esc(c.year)+')</option>').join("");
-}
- if(!$("enquiryList"))return;
- $("dashEnquiries").textContent=allEnquiries.length;
- const carOptions='<option value="">Select car</option>'+allCars.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.brand)+' '+esc(c.model)+' ('+esc(c.year)+')</option>').join("");
- $("enqCar").innerHTML=carOptions;
- $("enquiryList").innerHTML=allEnquiries.length?'<table class="dash-table"><thead><tr><th>Customer</th><th>Mobile</th><th>Car</th><th>Status</th><th>Notes</th></tr></thead><tbody>'+allEnquiries.slice(0,30).map(e=>'<tr><td>'+esc(e.name)+'</td><td><a href="tel:'+esc(e.phone)+'">'+esc(e.phone)+'</a></td><td>'+esc(e.carName||"Not selected")+'</td><td><select data-enquiry-status="'+esc(e.id)+'">'+["New","Follow-up","Interested","Booked","Not Interested"].map(st=>'<option '+(e.status===st?"selected":"")+'>'+st+'</option>').join("")+'</select></td><td>'+esc(e.notes||"")+'</td></tr>').join("")+'</tbody></table>':'<p class="small">இன்னும் Enquiry பதிவு செய்யப்படவில்லை.</p>';
 }
 async function loadEnquiries(){
  if(!db||!auth?.currentUser)return;
@@ -213,6 +207,19 @@ $("enquiryList").onchange=async e=>{
  const id=e.target.dataset.enquiryStatus;if(!id)return;
  try{await updateDoc(doc(db,"enquiries",id),{status:e.target.value,updatedAt:Date.now()});const item=allEnquiries.find(x=>x.id===id);if(item)item.status=e.target.value;renderEnquiries()}
  catch(err){alert("Status update failed: "+err.message);await loadEnquiries()}
+};
+$("enquiryList").onclick=async e=>{
+ const id=e.target.dataset.deleteEnquiry;
+ if(!id)return;
+ if(!confirm("இந்த customer enquiry-ஐ நிரந்தரமாக delete செய்யவா?"))return;
+ try{
+  await deleteDoc(doc(db,"enquiries",id));
+  allEnquiries=allEnquiries.filter(item=>item.id!==id);
+  renderEnquiries();
+  $("enqMsg").textContent="Enquiry delete செய்யப்பட்டது.";
+ }catch(err){
+  $("enqMsg").textContent="Delete error: "+err.message;
+ }
 };
 $("carList").onclick=async e=>{const edit=e.target.dataset.edit,del=e.target.dataset.delete,sold=e.target.dataset.sold;if(edit){const c=allCars.find(x=>x.id===edit);if(!c)return;for(const k of ["brand","model","year","price","kms","owner","fuel","transmission","location","serviceRecord","tyrePoint","insuranceType","insuranceExpiry","photo","details"])$(k).value=c[k]??"";$("carId").value=c.id;$("formTitle").textContent="Car Details Edit";window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"})}
 if(del&&confirm("இந்த car listing-ஐ delete செய்யவா?")){await deleteDoc(doc(db,"cars",del));await loadCars()}
