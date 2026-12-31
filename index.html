@@ -39,8 +39,8 @@ input,select,textarea{width:100%;padding:11px;border:1px solid #cbd3dc;border-ra
 footer{text-align:center;background:#101c2c;color:#dbe2ea;padding:22px;font-size:13px}
 @media(max-width:600px){header{min-height:470px;padding:20px 14px 38px;background-position:60% center}.hero{margin:92px 0 0}.hero h1{font-size:clamp(30px,8vw,42px);max-width:95%}.hero p{max-width:90%;font-size:14px}.hero .hero-kicker{font-size:11px;letter-spacing:.7px}nav .brand{font-size:clamp(18px,5vw,25px);letter-spacing:.4px}nav .btn{padding:8px 9px;font-size:11px}}\n</style></head><body>
 <header><nav><div class="brand">CAR <b>BUYER</b> ASSIST</div><a class="btn" href="https://wa.me/916374316334">WhatsApp</a></nav>
-<div class="hero"><div class="hero-kicker">PREOWNED CARS&nbsp; | &nbsp;VERIFIED&nbsp; | &nbsp;BEST DEALS</div><div class="hero-location">📍 SALEM, TAMIL NADU</div><h1>Find Your Used Cars in Salem</h1><p>உங்கள் Budget-க்கு ஏற்ற Preowned Car-ஐ தேர்வு செய்யுங்கள். நம்பிக்கையுடன் தேடுங்கள், நேரடியாக விசாரியுங்கள்.</p><a class="hero-cta" href="#carList">கார்களைப் பாருங்கள் →</a></div></header>
-<main class="wrap">
+<div class="hero"><div class="hero-kicker">PREOWNED CARS&nbsp; | &nbsp;VERIFIED&nbsp; | &nbsp;BEST DEALS</div><div class="hero-location">📍 SALEM, TAMIL NADU</div><h1>Find Your Used Cars in Salem</h1><p>உங்கள் Budget-க்கு ஏற்ற Preowned Car-ஐ தேர்வு செய்யுங்கள். நம்பிக்கையுடன் தேடுங்கள், நேரடியாக விசாரியுங்கள்.</p><a class="hero-cta" id="viewCarsBtn" href="#buyerDetails">VIEW CARS&nbsp; →</a></div></header>
+<main class="wrap hidden" id="buyerDetails">
 <section class="panel"><h2>Budget அடிப்படையில் Car தேடுங்கள்</h2><div class="filters">
 <div><label>Minimum Budget (₹)</label><input id="minBudget" type="number" placeholder="0"></div>
 <div><label>Maximum Budget (₹)</label><input id="maxBudget" type="number" placeholder="உதா: 500000"></div>
@@ -248,5 +248,6 @@ if(sold){await updateDoc(doc(db,"cars",sold),{status:"Sold"});await loadCars()}}
 ["minBudget","maxBudget","search","fuelFilter","transmissionFilter"].forEach(id=>$(id).addEventListener("input",render));
 ["crmSearch","crmStatus","crmDue"].forEach(id=>$(id).addEventListener("input",renderEnquiries));
 $("backupBtn").onclick=()=>{if(!auth?.currentUser){$("backupMsg").textContent="Admin login தேவை.";return}const payload={exportedAt:new Date().toISOString(),project:"CAR BUYER ASSIST",cars:allCars,enquiries:allEnquiries};const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="car-buyer-assist-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);$("backupMsg").textContent="Backup download தொடங்கியது. கோப்பை பாதுகாப்பாக வைத்துக்கொள்ளுங்கள்."};
+const viewCarsBtn=document.getElementById("viewCarsBtn");viewCarsBtn?.addEventListener("click",e=>{e.preventDefault();const details=document.getElementById("buyerDetails");details.classList.remove("hidden");details.scrollIntoView({behavior:"smooth",block:"start"});});
 loadCars();
 </script></body></html>
