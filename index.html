@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ta">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAR BUYER ASSIST | Salem</title>
+<meta name="description" content="Salem-ல் பயன்படுத்திய கார் வாங்க உதவும் சேவை. Car search, inspection coordination and buyer support.">
+<style>
+:root{--navy:#101c2c;--gold:#f4b942;--bg:#f4f6f8;--ink:#17212b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Tamil",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(130deg,#101c2c,#263c55);color:white;padding:22px 18px 42px}
+nav{max-width:980px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-weight:900;letter-spacing:1px;font-size:19px}.logo span{color:var(--gold)}
+.hero{max-width:980px;margin:42px auto 0}.tag{color:var(--gold);font-weight:bold}.hero h1{font-size:clamp(30px,6vw,48px);line-height:1.13;margin:10px 0}.hero p{max-width:620px;color:#e1e7ee}
+.btn{display:inline-block;background:var(--gold);color:#17212b;text-decoration:none;font-weight:800;padding:12px 18px;border-radius:9px;border:0;cursor:pointer}
+main{max-width:980px;margin:-18px auto 40px;padding:0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:white;border-radius:14px;padding:20px;box-shadow:0 6px 24px #1020300d}.card h3{margin:4px 0 8px}.price{font-size:23px;font-weight:900;color:#b87900}
+section{margin:26px 0}.section-title{font-size:25px;margin:0 0 14px}.muted{color:#65717d;font-size:14px}
+form{display:grid;gap:11px}label{font-weight:700;font-size:14px}input,select,textarea{width:100%;padding:12px;border:1px solid #cbd3dc;border-radius:8px;font:inherit;background:white}
+textarea{min-height:85px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+footer{text-align:center;background:var(--navy);color:#dce3ea;padding:22px 12px;font-size:13px}
+@media(max-width:560px){.two{grid-template-columns:1fr}.hero{margin-top:30px}}
+</style></head>
+<body>
+<header><nav><div class="logo">CAR <span>BUYER</span> ASSIST</div><a class="btn" href="https://wa.me/919629492551">WhatsApp</a></nav>
+<div class="hero"><div class="tag">SALEM DISTRICT • TAMIL + ENGLISH</div><h1>Used Car வாங்குறீங்களா?<br>சரியான காரைத் தேர்வு செய்ய உதவுகிறோம்.</h1>
+<p>Car search, shortlist, inspection coordination மற்றும் வாங்கும் செயல்முறையில் buyer support. உங்கள் budget-க்கு ஏற்ற காரைத் தேடத் தொடங்குங்கள்.</p>
+<a class="btn" href="#booking">Book Buyer Assistance</a></div></header>
+<main>
+<section><h2 class="section-title">எங்கள் சேவைகள்</h2><div class="grid">
+<div class="card"><h3>Basic Car Search</h3><div class="price">₹499</div><p>உங்கள் budget மற்றும் தேவைக்கு ஏற்ற கார்களைத் தேட உதவி.</p></div>
+<div class="card"><h3>Premium Car Finding</h3><div class="price">₹1,999</div><p>Shortlist, seller coordination மற்றும் viewing support.</p></div>
+<div class="card"><h3>Inspection Coordination</h3><div class="price">₹1,499</div><p>கார் inspection appointment ஏற்பாடு. Inspection தனி சேவை.</p></div>
+<div class="card"><h3>Complete Buyer Assist</h3><div class="price">₹2,999</div><p>Search முதல் வாங்கும் செயல்முறை ஒருங்கிணைப்பு வரை.</p></div>
+</div><p class="muted">குறிப்பு: கட்டணம் மற்றும் சேவை வரம்பு முன்கூட்டியே உறுதி செய்யப்படும். வாகனத்தின் தரம், சட்டநிலை அல்லது வாங்கும் முடிவுக்கு உத்தரவாதம் வழங்கப்படாது.</p></section>
+<section id="booking"><div class="card"><h2 class="section-title">Customer Booking Form</h2><p class="muted">விவரங்களை நிரப்பி WhatsApp-ல் அனுப்புங்கள்.</p>
+<form id="bookingForm">
+<div class="two"><div><label>உங்கள் பெயர் / Name</label><input id="name" required placeholder="பெயர்"></div><div><label>Mobile Number</label><input id="phone" required inputmode="tel" placeholder="உங்கள் எண்"></div></div>
+<div class="two"><div><label>Budget</label><select id="budget"><option>Below ₹3 Lakh</option><option>₹3–5 Lakh</option><option>₹5–8 Lakh</option><option>₹8–12 Lakh</option><option>Above ₹12 Lakh</option></select></div><div><label>Car Type</label><select id="type"><option>Hatchback</option><option>Sedan</option><option>SUV</option><option>Any type</option></select></div></div>
+<div class="two"><div><label>Fuel</label><select id="fuel"><option>Petrol</option><option>Diesel</option><option>CNG</option><option>Any</option></select></div><div><label>Service Needed</label><select id="service"><option>Basic Search – ₹499</option><option>Premium Finding – ₹1,999</option><option>Inspection Coordination – ₹1,499</option><option>Complete Buyer Assist – ₹2,999</option></select></div></div>
+<div><label>Other Requirements</label><textarea id="notes" placeholder="Model, year, transmission, etc."></textarea></div>
+<button class="btn" type="submit">Send Booking via WhatsApp</button></form></div></section>
+<section><div class="card"><h2 class="section-title">Why CAR BUYER ASSIST?</h2><p>✔ Salem District service area<br>✔ Tamil + English support<br>✔ Buyer-focused assistance<br>✔ Clear service fee before confirmation</p><a class="btn" href="https://wa.me/919629492551">Chat on WhatsApp</a></div></section>
+</main><footer>© 2026 CAR BUYER ASSIST · Salem, Tamil Nadu<br>Independent buyer assistance service.</footer>
+<script>
+document.getElementById('bookingForm').addEventListener('submit',function(e){e.preventDefault();
+const v=id=>document.getElementById(id).value;
+const msg=`CAR BUYER ASSIST - New Booking%0AName: ${encodeURIComponent(v('name'))}%0APhone: ${encodeURIComponent(v('phone'))}%0ABudget: ${encodeURIComponent(v('budget'))}%0ACar Type: ${encodeURIComponent(v('type'))}%0AFuel: ${encodeURIComponent(v('fuel'))}%0AService: ${encodeURIComponent(v('service'))}%0ARequirements: ${encodeURIComponent(v('notes'))}`;
+window.open('https://wa.me/919629492551?text='+msg,'_blank');
+});
+</script></body></html>
