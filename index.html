@@ -336,24 +336,22 @@ $("saleForm").onsubmit=async e=>{
  try{
   await updateDoc(doc(db,"cars",id),{status:"Sold",salePrice,purchaseCost,soldDate:$("soldDate").value,updatedAt:Date.now()});
   $("saleMsg").textContent="விற்பனை விவரம் சேமிக்கப்பட்டது.";
-  $("saleForm").reset();await 
-const heroSearchBtn=document.getElementById("heroSearchBtn");
-heroSearchBtn?.addEventListener("click",()=>{
- const term=document.getElementById("heroSearch").value.trim();
- const budget=document.getElementById("heroBudget").value;
- const district=document.getElementById("heroDistrict").value.trim();
- document.getElementById("search").value=term;
- document.getElementById("maxBudget").value=budget;
- document.getElementById("locationFilter")?.value;
- if(district){document.getElementById("districtFilter").value=district;}
- render();
- document.getElementById("availableCars")?.scrollIntoView({behavior:"smooth"});
-});
-document.getElementById("heroSearch")?.addEventListener("keydown",e=>{if(e.key==="Enter")heroSearchBtn.click()});
-
-loadCars();
+  $("saleForm").reset();
+  await loadCars();
  }catch(err){$("saleMsg").textContent="Save error: "+err.message}
 };
+const heroSearchBtn=document.getElementById("heroSearchBtn");
+heroSearchBtn?.addEventListener("click",()=>{
+ const term=document.getElementById("heroSearch")?.value.trim()||"";
+ const budget=document.getElementById("heroBudget")?.value||"";
+ const district=document.getElementById("heroDistrict")?.value.trim()||"";
+ document.getElementById("search").value=term;
+ document.getElementById("maxBudget").value=budget;
+ if(district)document.getElementById("districtFilter").value=district;
+ showAvailableCars();
+ render();
+});
+document.getElementById("heroSearch")?.addEventListener("keydown",e=>{if(e.key==="Enter")heroSearchBtn?.click()});
 $("clearSale").onclick=()=>{$("saleForm").reset();$("saleMsg").textContent=""};
 
 $("enquiryList").onchange=async e=>{
