@@ -45,8 +45,8 @@ footer{text-align:center;background:#101c2c;color:#dbe2ea;padding:22px;font-size
 <div><label>Minimum Budget (₹)</label><input id="minBudget" type="number" placeholder="0"></div>
 <div><label>Maximum Budget (₹)</label><input id="maxBudget" type="number" placeholder="உதா: 500000"></div>
 <div><label>Brand / Model</label><input id="search" placeholder="Maruti, Swift..."></div>
-<div><label>Fuel</label><select id="fuelFilter"><option value="">All</option><option>Petrol</option><option>Diesel</option><option>CNG</option><option>Electric</option></select></div>
-</div><p class="small">Budget-ஐ ரூபாயில் உள்ளிடவும். உதாரணம்: ₹5 லட்சம் = 500000.</p></section>
+<div><label>Fuel</label><select id="fuelFilter"><option value="">All</option><option>Petrol</option><option>Diesel</option><option>CNG</option><option>Electric</option></select></div><div><label>Transmission</label><select id="transmissionFilter"><option value="">All</option><option>Manual</option><option>Automatic</option></select></div>
+</div><p class="small">Budget-ஐ ரூபாயில் உள்ளிடவும். உதாரணம்: ₹5 லட்சம் = 500000. CAR BUYER ASSIST மூலம் நேரடியாக நிர்வகிக்கப்படும் கார் Listing-கள் மட்டுமே.</p><div class="actions"><a class="btn" href="#carList">Available Cars பார்க்க</a><a class="btn" href="https://wa.me/916374316334?text=வணக்கம்%20CAR%20BUYER%20ASSIST%2C%20கார்%20வாங்க%20உதவி%20தேவை." target="_blank" rel="noopener">WhatsApp மூலம் உதவி பெற</a></div></section>
 <section><h2>Available Cars</h2><div id="carList" class="cards"><p>Car listings ஏற்றப்படுகிறது...</p></div></section>
 <section class="panel"><h2>Admin Login</h2><p class="small">இந்த பகுதி Admin பயன்பாட்டிற்கு மட்டும்.</p>
 <div id="loginBox"><div class="fields"><div><label>Admin Email</label><input id="email" type="email" autocomplete="username"></div><div><label>Password</label><input id="password" type="password" autocomplete="current-password"></div></div><button id="loginBtn" style="margin-top:12px">Login</button><p id="loginMsg" class="small"></p></div>
@@ -124,7 +124,7 @@ footer{text-align:center;background:#101c2c;color:#dbe2ea;padding:22px;font-size
 </div><div style="margin-top:10px"><label>Additional Details</label><textarea id="details" placeholder="Insurance, service history, condition..."></textarea></div>
 <div class="actions"><button type="submit">Save Car</button><button type="button" id="cancelEdit" class="secondary">Clear</button></div><p id="saveMsg" class="small"></p>
 </form></div></section>
-</main><footer>© 2026 CAR BUYER ASSIST · Salem, Tamil Nadu</footer>
+</main><footer><strong>CAR BUYER ASSIST</strong><p>உங்கள் நம்பகமான Used Car Buying Assistance · Salem, Tamil Nadu</p><p><a href="tel:+916374316334" style="color:#f4b942">Call: +91 63743 16334</a> · <a href="https://wa.me/916374316334" style="color:#f4b942">WhatsApp</a></p><small>© 2026 CAR BUYER ASSIST. All rights reserved.</small></footer>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
@@ -188,8 +188,8 @@ function renderDashboard(){
 }
 function render(){
  renderDashboard();
- const min=Number($("minBudget").value||0),max=Number($("maxBudget").value||Infinity),term=$("search").value.toLowerCase(),fuel=$("fuelFilter").value;
- const cars=allCars.filter(c=>Number(c.price)>=min&&Number(c.price)<=max&&(`${c.brand} ${c.model}`).toLowerCase().includes(term)&&(!fuel||c.fuel===fuel)&&c.status!=="Sold");
+ const min=Number($("minBudget").value||0),max=Number($("maxBudget").value||Infinity),term=$("search").value.toLowerCase(),fuel=$("fuelFilter").value,transmission=$("transmissionFilter").value;
+ const cars=allCars.filter(c=>Number(c.price)>=min&&Number(c.price)<=max&&(`${c.brand} ${c.model}`).toLowerCase().includes(term)&&(!fuel||c.fuel===fuel)&&(!transmission||c.transmission===transmission)&&c.status!=="Sold");
  $("carList").innerHTML=cars.length?cars.map(c=>`<article class="car"><img src="${esc(c.photo||"")}" alt="${esc(c.brand)} ${esc(c.model)}" onerror="this.style.display='none'"><div class="body"><h3>${esc(c.brand)} ${esc(c.model)}</h3><div class="price">${money(c.price)}</div><div class="meta">${esc(c.year)} • ${Number(c.kms||0).toLocaleString("en-IN")} km • ${esc(c.fuel)} • ${esc(c.transmission)}</div><div class="meta">${esc(c.owner)} • ${esc(c.location||"Salem")} • <b>${esc(c.status||"Available")}</b></div><div class="meta"><b>Service Record:</b> ${esc(c.serviceRecord||"Not specified")}</div><div class="meta"><b>Tyre Condition:</b> ${esc(c.tyrePoint||"Not specified")}</div><div class="meta"><b>Insurance:</b> ${esc(c.insuranceType||"Not specified")}${c.insuranceExpiry?" • Expiry: "+esc(c.insuranceExpiry):""}</div><p>${esc(c.details||"")}</p><div class="actions"><a class="btn" href="https://wa.me/916374316334?text=${encodeURIComponent("இந்த காரைப் பற்றி விவரம் வேண்டும்: "+c.brand+" "+c.model+" - "+money(c.price))}">Enquire on WhatsApp</a>${auth?.currentUser?`<button class="secondary" data-edit="${c.id}">Edit</button><button class="danger" data-delete="${c.id}">Delete</button>${c.status!=="Reserved"?`<button class="secondary" data-reserve="${c.id}">Mark Reserved</button>`:""}${c.status!=="Sold"?`<button class="secondary" data-sold="${c.id}">Mark Sold</button>`:""}`:""}</div></div></article>`).join(""):"<p>இந்த Budget-ல் தற்போது கார்கள் இல்லை. WhatsApp-ல் தொடர்பு கொள்ளுங்கள்.</p>";
 }
 async function loadCars(){if(!db){$("carList").innerHTML="<p>Admin அமைப்பு இன்னும் இணைக்கப்படவில்லை. Firebase setup முடிந்ததும் listings தோன்றும்.</p>";return}
@@ -245,7 +245,7 @@ $("carList").onclick=async e=>{const edit=e.target.dataset.edit,del=e.target.dat
 if(del&&confirm("இந்த car listing-ஐ delete செய்யவா?")){await deleteDoc(doc(db,"cars",del));await loadCars()}
 const reserve=e.target.dataset.reserve;if(reserve){await updateDoc(doc(db,"cars",reserve),{status:"Reserved",updatedAt:Date.now()});await loadCars()}
 if(sold){await updateDoc(doc(db,"cars",sold),{status:"Sold"});await loadCars()}};
-["minBudget","maxBudget","search","fuelFilter"].forEach(id=>$(id).addEventListener("input",render));
+["minBudget","maxBudget","search","fuelFilter","transmissionFilter"].forEach(id=>$(id).addEventListener("input",render));
 ["crmSearch","crmStatus","crmDue"].forEach(id=>$(id).addEventListener("input",renderEnquiries));
 $("backupBtn").onclick=()=>{if(!auth?.currentUser){$("backupMsg").textContent="Admin login தேவை.";return}const payload={exportedAt:new Date().toISOString(),project:"CAR BUYER ASSIST",cars:allCars,enquiries:allEnquiries};const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="car-buyer-assist-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);$("backupMsg").textContent="Backup download தொடங்கியது. கோப்பை பாதுகாப்பாக வைத்துக்கொள்ளுங்கள்."};
 loadCars();
