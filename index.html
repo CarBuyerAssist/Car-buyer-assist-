@@ -138,7 +138,7 @@ footer{background:var(--deep);color:#dbe6ef}
  <h1>Find Your Perfect<br><em>Used Car</em></h1>
  <div class="hero-location">📍 TAMIL NADU</div>
  <p>நம்பகமான, விவரமான ஆய்வுடன் கூடிய தரமான பயன்படுத்தப்பட்ட கார்கள் – சிறந்த விலையில்!</p>
- <button type="button" class="hero-cta" id="openAvailableCars">AVAILABLE CARS&nbsp; →</button></div>
+ <a class="hero-cta" id="openAvailableCars" href="#availableCars" role="button">AVAILABLE CARS&nbsp; →</a></div>
 </div>
 
 </header>
@@ -382,7 +382,7 @@ if(sold){await updateDoc(doc(db,"cars",sold),{status:"Sold"});await loadCars()}}
 ["crmSearch","crmStatus","crmDue"].forEach(id=>$(id).addEventListener("input",renderEnquiries));
 $("showFavourites").onclick=()=>{showOnlyFavourites=!showOnlyFavourites;$("showFavourites").textContent=showOnlyFavourites?"♥ Showing Favourites":"♥ Favourites";render()};$("clearCompare").onclick=()=>{compareIds=[];render()};
 $("backupBtn").onclick=()=>{if(!auth?.currentUser){$("backupMsg").textContent="Admin login தேவை.";return}const payload={exportedAt:new Date().toISOString(),project:"CAR BUYER ASSIST",cars:allCars,enquiries:allEnquiries};const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="car-buyer-assist-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);$("backupMsg").textContent="Backup download தொடங்கியது. கோப்பை பாதுகாப்பாக வைத்துக்கொள்ளுங்கள்."};
-const openAvailableCars=document.getElementById("openAvailableCars");openAvailableCars?.addEventListener("click",()=>{const section=document.getElementById("availableCars");section.hidden=false;section.classList.remove("hidden");section.scrollIntoView({behavior:"smooth",block:"start"});});document.querySelectorAll("[data-show-cars]").forEach(btn=>btn.addEventListener("click",e=>{e.preventDefault();openAvailableCars?.click();}));
+function showAvailableCars(e){if(e)e.preventDefault();const section=document.getElementById("availableCars");if(!section)return;section.removeAttribute("hidden");section.classList.remove("hidden");section.style.display="block";section.scrollIntoView({behavior:"smooth",block:"start"});}const openAvailableCars=document.getElementById("openAvailableCars");openAvailableCars?.addEventListener("click",showAvailableCars);document.querySelectorAll("[data-show-cars]").forEach(btn=>btn.addEventListener("click",showAvailableCars));
 const viewCarsBtn=document.getElementById("viewCarsBtn");viewCarsBtn?.addEventListener("click",e=>{e.preventDefault();document.body.classList.remove("landing-locked");const details=document.getElementById("buyerDetails");details.classList.remove("hidden");details.scrollIntoView({behavior:"smooth",block:"start"});});
 const adminLoginTop=document.getElementById("adminLoginTop");adminLoginTop?.addEventListener("click",e=>{e.preventDefault();document.body.classList.remove("landing-locked");const details=document.getElementById("buyerDetails");details.classList.remove("hidden");document.getElementById("adminLoginPanel")?.scrollIntoView({behavior:"smooth",block:"start"});});
 
