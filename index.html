@@ -146,18 +146,12 @@ footer{background:var(--deep);color:#dbe6ef}
 <main class="wrap" id="buyerDetails">
 
 <section id="availableCars" hidden><h2>Available Used Cars</h2>
-<div class="hero-search" style="margin:12px 0 20px;max-width:none;box-shadow:none;border:1px solid #e4ebf1">
- <div><label>Brand / Model</label><input id="heroSearch" placeholder="Search Hyundai, Swift..."></div>
- <div><label>Maximum Budget</label><select id="heroBudget"><option value="">Any Budget</option><option value="300000">Under ₹3 Lakh</option><option value="500000">Under ₹5 Lakh</option><option value="800000">Under ₹8 Lakh</option><option value="1200000">Under ₹12 Lakh</option><option value="2000000">Under ₹20 Lakh</option></select></div>
- <div><label>District / Town</label><input id="heroDistrict" placeholder="Enter district / town"></div>
- <button type="button" id="heroSearchBtn">⌕ &nbsp; Search Cars</button>
-</div>
 <section class="panel"><h2>Budget அடிப்படையில் Car தேடுங்கள்</h2><div class="filters">
 <div><label>Minimum Budget (₹)</label><input id="minBudget" type="number" placeholder="0"></div>
 <div><label>Maximum Budget (₹)</label><input id="maxBudget" type="number" placeholder="உதா: 500000"></div>
 <div><label>Brand / Model</label><input id="search" placeholder="Maruti, Swift..."></div>
 <div><label>Fuel</label><select id="fuelFilter"><option value="">All</option><option>Petrol</option><option>Diesel</option><option>CNG</option><option>Electric</option></select></div><div><label>Transmission</label><select id="transmissionFilter"><option value="">All</option><option>Manual</option><option>Automatic</option></select></div>
-</div><p class="small">Budget-ஐ ரூபாயில் உள்ளிடவும். உதாரணம்: ₹5 லட்சம் = 500000. CAR BUYER ASSIST மூலம் நேரடியாக நிர்வகிக்கப்படும் கார் Listing-கள் மட்டுமே.</p><div class="actions"><a class="btn" href="#availableCars" data-show-cars>Available Cars பார்க்க</a><a class="btn" href="https://wa.me/916374316334?text=வணக்கம்%20CAR%20BUYER%20ASSIST%2C%20கார்%20வாங்க%20உதவி%20தேவை." target="_blank" rel="noopener">WhatsApp மூலம் உதவி பெற</a></div></section>
+</div><p class="small">Budget-ஐ ரூபாயில் உள்ளிடவும். உதாரணம்: ₹5 லட்சம் = 500000. CAR BUYER ASSIST மூலம் நேரடியாக நிர்வகிக்கப்படும் கார் Listing-கள் மட்டுமே.</p><div class="actions"><a class="btn" href="https://wa.me/916374316334?text=வணக்கம்%20CAR%20BUYER%20ASSIST%2C%20கார்%20வாங்க%20உதவி%20தேவை." target="_blank" rel="noopener">WhatsApp மூலம் உதவி பெற</a></div></section>
 <div class="market-tools"><input id="districtFilter" placeholder="District / Town தேடுங்கள்"><select id="sortCars"><option value="latest">Latest First</option><option value="priceLow">Price: Low to High</option><option value="priceHigh">Price: High to Low</option><option value="yearHigh">Newest Year</option></select><button type="button" id="showFavourites" class="secondary">♥ Favourites</button><button type="button" id="clearCompare" class="secondary">Clear Compare</button></div><div id="compareBar" class="compare-bar hidden"></div><div id="carList" class="cards"><p>Car listings ஏற்றப்படுகிறது...</p></div></section>
 <section class="panel" id="adminLoginPanel"><h2>Admin Login</h2><p class="small">இந்த பகுதி Admin பயன்பாட்டிற்கு மட்டும்.</p>
 <div id="loginBox"><div class="fields"><div><label>Admin Email</label><input id="email" type="email" autocomplete="username"></div><div><label>Password</label><input id="password" type="password" autocomplete="current-password"></div></div><button id="loginBtn" style="margin-top:12px">Login</button><p id="loginMsg" class="small"></p></div>
