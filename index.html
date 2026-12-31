@@ -11,6 +11,16 @@ a.btn,button{background:#f4b942;color:#17212b;border:0;padding:11px 16px;border-
 h2{margin:0 0 14px;font-size:23px}.filters,.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 input,select,textarea{width:100%;padding:11px;border:1px solid #cbd3dc;border-radius:8px;font:inherit;background:white}label{font-size:13px;font-weight:700;display:block;margin-bottom:4px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.car{background:white;border-radius:13px;overflow:hidden;box-shadow:0 5px 18px #13253b10}.car img{width:100%;height:160px;object-fit:cover;background:#e5e9ed}.car .body{padding:14px}.car h3{margin:0 0 4px}.price{font-size:22px;font-weight:900;color:#a56a00}.meta{font-size:13px;color:#596777}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.small{font-size:12px;color:#687586}.hidden{display:none!important}.danger{background:#d94b4b;color:white}.secondary{background:#e7edf3;color:#17212b}
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:14px 0}
+.dash-card{background:#f4f7fa;border:1px solid #e1e7ee;border-radius:12px;padding:14px}
+.dash-card span{display:block;color:#657386;font-size:12px;font-weight:700}
+.dash-card strong{display:block;font-size:24px;margin-top:4px;color:#172b43}
+.dash-card small{color:#657386}
+.dash-table-wrap{overflow-x:auto}
+.dash-table{width:100%;border-collapse:collapse;font-size:13px}
+.dash-table th,.dash-table td{text-align:left;padding:10px;border-bottom:1px solid #e6ebf0;white-space:nowrap}
+.status-pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#e5f4eb;color:#17643a;font-size:11px;font-weight:700}
+.status-sold{background:#fdeaea;color:#a12a2a}
 footer{text-align:center;background:#101c2c;color:#dbe2ea;padding:22px;font-size:13px}
 </style></head><body>
 <header><nav><div class="brand">CAR <b>BUYER</b> ASSIST</div><a class="btn" href="https://wa.me/916374316334">WhatsApp</a></nav>
@@ -26,6 +36,20 @@ footer{text-align:center;background:#101c2c;color:#dbe2ea;padding:22px;font-size
 <section class="panel"><h2>Admin Login</h2><p class="small">இந்த பகுதி Admin பயன்பாட்டிற்கு மட்டும்.</p>
 <div id="loginBox"><div class="fields"><div><label>Admin Email</label><input id="email" type="email" autocomplete="username"></div><div><label>Password</label><input id="password" type="password" autocomplete="current-password"></div></div><button id="loginBtn" style="margin-top:12px">Login</button><p id="loginMsg" class="small"></p></div>
 <div id="adminBox" class="hidden"><p id="adminWelcome"></p><button id="logoutBtn" class="secondary">Logout</button>
+<hr style="border:0;border-top:1px solid #e5e9ed;margin:18px 0">
+<section aria-label="Admin dashboard">
+<h2>Admin Dashboard</h2>
+<p class="small">உங்கள் கார் விற்பனைப் பட்டியலின் நேரடி சுருக்கம்.</p>
+<div class="dash-grid">
+<div class="dash-card"><span>Total Listings</span><strong id="dashTotal">0</strong><small>மொத்த கார்கள்</small></div>
+<div class="dash-card"><span>Available Cars</span><strong id="dashAvailable">0</strong><small>விற்பனைக்கு உள்ளது</small></div>
+<div class="dash-card"><span>Sold Cars</span><strong id="dashSold">0</strong><small>விற்றுவிட்டது</small></div>
+<div class="dash-card"><span>Inventory Value</span><strong id="dashValue">₹0</strong><small>Available cars asking price</small></div>
+</div>
+<h3 style="margin:18px 0 8px">Recent Car Listings</h3>
+<div id="dashRecent" class="dash-table-wrap"><p class="small">Car details ஏற்றப்படுகிறது...</p></div>
+<p class="small">குறிப்பு: WhatsApp enquiries இந்த Dashboard-ல் இன்னும் தானாகப் பதிவு செய்யப்படுவதில்லை.</p>
+</section>
 <hr style="border:0;border-top:1px solid #e5e9ed;margin:18px 0">
 <h2 id="formTitle">புதிய Car Add செய்யுங்கள்</h2><form id="carForm"><input id="carId" type="hidden">
 <div class="fields">
@@ -65,7 +89,20 @@ let db=null,auth=null,allCars=[];
 const $=id=>document.getElementById(id);
 function money(n){return "₹"+Number(n||0).toLocaleString("en-IN")}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderDashboard(){
+ if(!$("dashTotal"))return;
+ const available=allCars.filter(c=>c.status!=="Sold");
+ const sold=allCars.filter(c=>c.status==="Sold");
+ const value=available.reduce((sum,c)=>sum+Number(c.price||0),0);
+ $("dashTotal").textContent=allCars.length;
+ $("dashAvailable").textContent=available.length;
+ $("dashSold").textContent=sold.length;
+ $("dashValue").textContent=money(value);
+ const recent=[...allCars].sort((a,b)=>Number(b.createdAt||b.updatedAt||0)-Number(a.createdAt||a.updatedAt||0)).slice(0,6);
+ $("dashRecent").innerHTML=recent.length?'<table class="dash-table"><thead><tr><th>Car</th><th>Price</th><th>Status</th></tr></thead><tbody>'+recent.map(c=>'<tr><td>'+esc(c.brand)+' '+esc(c.model)+' ('+esc(c.year)+')</td><td>'+money(c.price)+'</td><td><span class="status-pill '+(c.status==="Sold"?"status-sold":"")+'">'+(c.status==="Sold"?"Sold":"Available")+'</span></td></tr>').join("")+'</tbody></table>':'<p class="small">இன்னும் கார்கள் சேர்க்கப்படவில்லை.</p>';
+}
 function render(){
+ renderDashboard();
  const min=Number($("minBudget").value||0),max=Number($("maxBudget").value||Infinity),term=$("search").value.toLowerCase(),fuel=$("fuelFilter").value;
  const cars=allCars.filter(c=>Number(c.price)>=min&&Number(c.price)<=max&&(`${c.brand} ${c.model}`).toLowerCase().includes(term)&&(!fuel||c.fuel===fuel)&&c.status!=="Sold");
  $("carList").innerHTML=cars.length?cars.map(c=>`<article class="car"><img src="${esc(c.photo||"")}" alt="${esc(c.brand)} ${esc(c.model)}" onerror="this.style.display='none'"><div class="body"><h3>${esc(c.brand)} ${esc(c.model)}</h3><div class="price">${money(c.price)}</div><div class="meta">${esc(c.year)} • ${Number(c.kms||0).toLocaleString("en-IN")} km • ${esc(c.fuel)} • ${esc(c.transmission)}</div><div class="meta">${esc(c.owner)} • ${esc(c.location||"Salem")}</div><div class="meta"><b>Service Record:</b> ${esc(c.serviceRecord||"Not specified")}</div><div class="meta"><b>Tyre Condition:</b> ${esc(c.tyrePoint||"Not specified")}</div><div class="meta"><b>Insurance:</b> ${esc(c.insuranceType||"Not specified")}${c.insuranceExpiry?" • Expiry: "+esc(c.insuranceExpiry):""}</div><p>${esc(c.details||"")}</p><div class="actions"><a class="btn" href="https://wa.me/916374316334?text=${encodeURIComponent("இந்த காரைப் பற்றி விவரம் வேண்டும்: "+c.brand+" "+c.model+" - "+money(c.price))}">Enquire on WhatsApp</a>${auth?.currentUser?`<button class="secondary" data-edit="${c.id}">Edit</button><button class="danger" data-delete="${c.id}">Delete</button><button class="secondary" data-sold="${c.id}">Mark Sold</button>`:""}</div></div></article>`).join(""):"<p>இந்த Budget-ல் தற்போது கார்கள் இல்லை. WhatsApp-ல் தொடர்பு கொள்ளுங்கள்.</p>";
