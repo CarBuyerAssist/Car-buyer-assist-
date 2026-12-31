@@ -45,10 +45,26 @@ footer{text-align:center;background:#101c2c;color:#dbe2ea;padding:22px;font-size
 <div class="dash-card"><span>Available Cars</span><strong id="dashAvailable">0</strong><small>விற்பனைக்கு உள்ளது</small></div>
 <div class="dash-card"><span>Sold Cars</span><strong id="dashSold">0</strong><small>விற்றுவிட்டது</small></div>
 <div class="dash-card"><span>Inventory Value</span><strong id="dashValue">₹0</strong><small>Available cars asking price</small></div>
+<div class="dash-card"><span>Total Enquiries</span><strong id="dashEnquiries">0</strong><small>வாடிக்கையாளர் விசாரணைகள்</small></div>
 </div>
 <h3 style="margin:18px 0 8px">Recent Car Listings</h3>
 <div id="dashRecent" class="dash-table-wrap"><p class="small">Car details ஏற்றப்படுகிறது...</p></div>
-<p class="small">குறிப்பு: WhatsApp enquiries இந்த Dashboard-ல் இன்னும் தானாகப் பதிவு செய்யப்படுவதில்லை.</p>
+<p class="small">WhatsApp-ல் வரும் விசாரணைகளை கீழே கைமுறையாகப் பதிவு செய்து Follow-up செய்யலாம்.</p>
+<hr style="border:0;border-top:1px solid #e5e9ed;margin:18px 0">
+<h3>Customer Enquiry Management</h3>
+<form id="enquiryForm">
+<div class="fields">
+<div><label>Customer Name</label><input id="enqName" required placeholder="வாடிக்கையாளர் பெயர்"></div>
+<div><label>Mobile Number</label><input id="enqPhone" required type="tel" inputmode="numeric" pattern="[0-9+ ()-]{8,16}" placeholder="Mobile number"></div>
+<div><label>Interested Car</label><select id="enqCar"><option value="">Select car</option></select></div>
+<div><label>Enquiry Status</label><select id="enqStatus"><option>New</option><option>Follow-up</option><option>Interested</option><option>Booked</option><option>Not Interested</option></select></div>
+</div>
+<div style="margin-top:10px"><label>Follow-up Notes</label><textarea id="enqNotes" placeholder="Customer requirement, next follow-up date, notes..."></textarea></div>
+<div class="actions"><button type="submit">Save Enquiry</button><button type="button" id="clearEnquiry" class="secondary">Clear</button></div>
+<p id="enqMsg" class="small"></p>
+</form>
+<h3 style="margin:18px 0 8px">Recent Customer Enquiries</h3>
+<div id="enquiryList" class="dash-table-wrap"><p class="small">Enquiries ஏற்றப்படுகிறது...</p></div>
 </section>
 <hr style="border:0;border-top:1px solid #e5e9ed;margin:18px 0">
 <h2 id="formTitle">புதிய Car Add செய்யுங்கள்</h2><form id="carForm"><input id="carId" type="hidden">
@@ -85,10 +101,22 @@ const firebaseConfig = {
   appId: "1:851544575235:web:54496098054ce0c186ad36"
 };
 const configured = !Object.values(firebaseConfig).some(v=>String(v).startsWith("PASTE_"));
-let db=null,auth=null,allCars=[];
+let db=null,auth=null,allCars=[],allEnquiries=[];
 const $=id=>document.getElementById(id);
 function money(n){return "₹"+Number(n||0).toLocaleString("en-IN")}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderEnquiries(){
+ if(!$("enquiryList"))return;
+ $("dashEnquiries").textContent=allEnquiries.length;
+ const carOptions='<option value="">Select car</option>'+allCars.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.brand)+' '+esc(c.model)+' ('+esc(c.year)+')</option>').join("");
+ $("enqCar").innerHTML=carOptions;
+ $("enquiryList").innerHTML=allEnquiries.length?'<table class="dash-table"><thead><tr><th>Customer</th><th>Mobile</th><th>Car</th><th>Status</th><th>Notes</th></tr></thead><tbody>'+allEnquiries.slice(0,30).map(e=>'<tr><td>'+esc(e.name)+'</td><td><a href="tel:'+esc(e.phone)+'">'+esc(e.phone)+'</a></td><td>'+esc(e.carName||"Not selected")+'</td><td><select data-enquiry-status="'+esc(e.id)+'">'+["New","Follow-up","Interested","Booked","Not Interested"].map(st=>'<option '+(e.status===st?"selected":"")+'>'+st+'</option>').join("")+'</select></td><td>'+esc(e.notes||"")+'</td></tr>').join("")+'</tbody></table>':'<p class="small">இன்னும் Enquiry பதிவு செய்யப்படவில்லை.</p>';
+}
+async function loadEnquiries(){
+ if(!db||!auth?.currentUser)return;
+ try{const snap=await getDocs(query(collection(db,"enquiries"),orderBy("createdAt","desc")));allEnquiries=snap.docs.map(d=>({id:d.id,...d.data()}));renderEnquiries()}
+ catch(e){$("enquiryList").innerHTML="<p class='small'>Enquiries load ஆகவில்லை. Firestore rules/setup சரிபார்க்கவும்.</p>";console.error(e)}
+}
 function renderDashboard(){
  if(!$("dashTotal"))return;
  const available=allCars.filter(c=>c.status!=="Sold");
@@ -109,13 +137,26 @@ function render(){
 }
 async function loadCars(){if(!db){$("carList").innerHTML="<p>Admin அமைப்பு இன்னும் இணைக்கப்படவில்லை. Firebase setup முடிந்ததும் listings தோன்றும்.</p>";return}
  try{const snap=await getDocs(query(collection(db,"cars"),orderBy("createdAt","desc")));allCars=snap.docs.map(d=>({id:d.id,...d.data()}));render()}catch(e){$("carList").innerHTML="<p>Car list load ஆகவில்லை. Firebase Firestore rules/setup சரிபார்க்கவும்.</p>";console.error(e)}}
-if(configured){const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);onAuthStateChanged(auth,u=>{$("loginBox").classList.toggle("hidden",!!u);$("adminBox").classList.toggle("hidden",!u);$("adminWelcome").textContent=u?"Admin login: "+u.email:"";render();});}
+if(configured){const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);onAuthStateChanged(auth,u=>{$("loginBox").classList.toggle("hidden",!!u);$("adminBox").classList.toggle("hidden",!u);$("adminWelcome").textContent=u?"Admin login: "+u.email:"";render();if(u)loadEnquiries();else{allEnquiries=[];}});}
 else{$("loginMsg").textContent="Firebase இணைப்பு இன்னும் செய்யப்படவில்லை. SETUP_TAMIL.txt வழிமுறையைப் பின்பற்றுங்கள்.";$("loginBtn").disabled=true;}
 $("loginBtn").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value,$("password").value);$("loginMsg").textContent=""}catch(e){$("loginMsg").textContent="Login தோல்வி: "+e.message}};
 $("logoutBtn").onclick=()=>signOut(auth);
 $("carForm").onsubmit=async e=>{e.preventDefault();if(!auth?.currentUser)return;const data={brand:$("brand").value.trim(),model:$("model").value.trim(),year:Number($("year").value),price:Number($("price").value),kms:Number($("kms").value||0),owner:$("owner").value,fuel:$("fuel").value,transmission:$("transmission").value,location:$("location").value.trim(),serviceRecord:$("serviceRecord").value,tyrePoint:$("tyrePoint").value.trim(),insuranceType:$("insuranceType").value,insuranceExpiry:$("insuranceExpiry").value,photo:$("photo").value.trim(),details:$("details").value.trim(),status:"Available",updatedAt:Date.now()};
 try{if($("carId").value){try{await updateDoc(doc(db,"cars",$("carId").value),data)}catch(updateErr){if(String(updateErr.message||updateErr).includes("No document to update")){await addDoc(collection(db,"cars"),{...data,createdAt:Date.now()})}else{throw updateErr}}}else{await addDoc(collection(db,"cars"),{...data,createdAt:Date.now()})}$("saveMsg").textContent="Car details சேமிக்கப்பட்டது."; $("carForm").reset();$("carId").value="";$("formTitle").textContent="புதிய Car Add செய்யுங்கள்";await loadCars()}catch(err){$("saveMsg").textContent="Save error: "+err.message}};
 $("cancelEdit").onclick=()=>{$("carForm").reset();$("carId").value="";$("formTitle").textContent="புதிய Car Add செய்யுங்கள்"};
+$("enquiryForm").onsubmit=async e=>{
+ e.preventDefault();if(!auth?.currentUser)return;
+ const selected=allCars.find(c=>c.id===$("enqCar").value);
+ const data={name:$("enqName").value.trim(),phone:$("enqPhone").value.trim(),carId:selected?.id||"",carName:selected?(selected.brand+" "+selected.model):"",status:$("enqStatus").value,notes:$("enqNotes").value.trim(),createdAt:Date.now(),updatedAt:Date.now()};
+ try{await addDoc(collection(db,"enquiries"),data);$("enqMsg").textContent="Enquiry சேமிக்கப்பட்டது."; $("enquiryForm").reset();await loadEnquiries()}
+ catch(err){$("enqMsg").textContent="Save error: "+err.message}
+};
+$("clearEnquiry").onclick=()=>{$("enquiryForm").reset();$("enqMsg").textContent=""};
+$("enquiryList").onchange=async e=>{
+ const id=e.target.dataset.enquiryStatus;if(!id)return;
+ try{await updateDoc(doc(db,"enquiries",id),{status:e.target.value,updatedAt:Date.now()});const item=allEnquiries.find(x=>x.id===id);if(item)item.status=e.target.value;renderEnquiries()}
+ catch(err){alert("Status update failed: "+err.message);await loadEnquiries()}
+};
 $("carList").onclick=async e=>{const edit=e.target.dataset.edit,del=e.target.dataset.delete,sold=e.target.dataset.sold;if(edit){const c=allCars.find(x=>x.id===edit);if(!c)return;for(const k of ["brand","model","year","price","kms","owner","fuel","transmission","location","serviceRecord","tyrePoint","insuranceType","insuranceExpiry","photo","details"])$(k).value=c[k]??"";$("carId").value=c.id;$("formTitle").textContent="Car Details Edit";window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"})}
 if(del&&confirm("இந்த car listing-ஐ delete செய்யவா?")){await deleteDoc(doc(db,"cars",del));await loadCars()}
 if(sold){await updateDoc(doc(db,"cars",sold),{status:"Sold"});await loadCars()}};
