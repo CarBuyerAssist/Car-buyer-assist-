@@ -1,50 +1,83 @@
 <!doctype html>
-<html lang="ta">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CAR BUYER ASSIST | Salem</title>
-<meta name="description" content="Salem-ல் பயன்படுத்திய கார் வாங்க உதவும் சேவை. Car search, inspection coordination and buyer support.">
+<html lang="ta"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAR BUYER ASSIST | Salem Used Cars</title>
 <style>
-:root{--navy:#101c2c;--gold:#f4b942;--bg:#f4f6f8;--ink:#17212b}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Tamil",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
-header{background:linear-gradient(130deg,#101c2c,#263c55);color:white;padding:22px 18px 42px}
-nav{max-width:980px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.logo{font-weight:900;letter-spacing:1px;font-size:19px}.logo span{color:var(--gold)}
-.hero{max-width:980px;margin:42px auto 0}.tag{color:var(--gold);font-weight:bold}.hero h1{font-size:clamp(30px,6vw,48px);line-height:1.13;margin:10px 0}.hero p{max-width:620px;color:#e1e7ee}
-.btn{display:inline-block;background:var(--gold);color:#17212b;text-decoration:none;font-weight:800;padding:12px 18px;border-radius:9px;border:0;cursor:pointer}
-main{max-width:980px;margin:-18px auto 40px;padding:0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.card{background:white;border-radius:14px;padding:20px;box-shadow:0 6px 24px #1020300d}.card h3{margin:4px 0 8px}.price{font-size:23px;font-weight:900;color:#b87900}
-section{margin:26px 0}.section-title{font-size:25px;margin:0 0 14px}.muted{color:#65717d;font-size:14px}
-form{display:grid;gap:11px}label{font-weight:700;font-size:14px}input,select,textarea{width:100%;padding:12px;border:1px solid #cbd3dc;border-radius:8px;font:inherit;background:white}
-textarea{min-height:85px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-footer{text-align:center;background:var(--navy);color:#dce3ea;padding:22px 12px;font-size:13px}
-@media(max-width:560px){.two{grid-template-columns:1fr}.hero{margin-top:30px}}
-</style></head>
-<body>
-<header><nav><div class="logo">CAR <span>BUYER</span> ASSIST</div><a class="btn" href="https://wa.me/919629492551">WhatsApp</a></nav>
-<div class="hero"><div class="tag">SALEM DISTRICT • TAMIL + ENGLISH</div><h1>Used Car வாங்குறீங்களா?<br>சரியான காரைத் தேர்வு செய்ய உதவுகிறோம்.</h1>
-<p>Car search, shortlist, inspection coordination மற்றும் வாங்கும் செயல்முறையில் buyer support. உங்கள் budget-க்கு ஏற்ற காரைத் தேடத் தொடங்குங்கள்.</p>
-<a class="btn" href="#booking">Book Buyer Assistance</a></div></header>
-<main>
-<section><h2 class="section-title">எங்கள் சேவைகள்</h2><div class="grid">
-<div class="card"><h3>Basic Car Search</h3><div class="price">₹499</div><p>உங்கள் budget மற்றும் தேவைக்கு ஏற்ற கார்களைத் தேட உதவி.</p></div>
-<div class="card"><h3>Premium Car Finding</h3><div class="price">₹1,999</div><p>Shortlist, seller coordination மற்றும் viewing support.</p></div>
-<div class="card"><h3>Inspection Coordination</h3><div class="price">₹1,499</div><p>கார் inspection appointment ஏற்பாடு. Inspection தனி சேவை.</p></div>
-<div class="card"><h3>Complete Buyer Assist</h3><div class="price">₹2,999</div><p>Search முதல் வாங்கும் செயல்முறை ஒருங்கிணைப்பு வரை.</p></div>
-</div><p class="muted">குறிப்பு: கட்டணம் மற்றும் சேவை வரம்பு முன்கூட்டியே உறுதி செய்யப்படும். வாகனத்தின் தரம், சட்டநிலை அல்லது வாங்கும் முடிவுக்கு உத்தரவாதம் வழங்கப்படாது.</p></section>
-<section id="booking"><div class="card"><h2 class="section-title">Customer Booking Form</h2><p class="muted">விவரங்களை நிரப்பி WhatsApp-ல் அனுப்புங்கள்.</p>
-<form id="bookingForm">
-<div class="two"><div><label>உங்கள் பெயர் / Name</label><input id="name" required placeholder="பெயர்"></div><div><label>Mobile Number</label><input id="phone" required inputmode="tel" placeholder="உங்கள் எண்"></div></div>
-<div class="two"><div><label>Budget</label><select id="budget"><option>Below ₹3 Lakh</option><option>₹3–5 Lakh</option><option>₹5–8 Lakh</option><option>₹8–12 Lakh</option><option>Above ₹12 Lakh</option></select></div><div><label>Car Type</label><select id="type"><option>Hatchback</option><option>Sedan</option><option>SUV</option><option>Any type</option></select></div></div>
-<div class="two"><div><label>Fuel</label><select id="fuel"><option>Petrol</option><option>Diesel</option><option>CNG</option><option>Any</option></select></div><div><label>Service Needed</label><select id="service"><option>Basic Search – ₹499</option><option>Premium Finding – ₹1,999</option><option>Inspection Coordination – ₹1,499</option><option>Complete Buyer Assist – ₹2,999</option></select></div></div>
-<div><label>Other Requirements</label><textarea id="notes" placeholder="Model, year, transmission, etc."></textarea></div>
-<button class="btn" type="submit">Send Booking via WhatsApp</button></form></div></section>
-<section><div class="card"><h2 class="section-title">Why CAR BUYER ASSIST?</h2><p>✔ Salem District service area<br>✔ Tamil + English support<br>✔ Buyer-focused assistance<br>✔ Clear service fee before confirmation</p><a class="btn" href="https://wa.me/919629492551">Chat on WhatsApp</a></div></section>
-</main><footer>© 2026 CAR BUYER ASSIST · Salem, Tamil Nadu<br>Independent buyer assistance service.</footer>
-<script>
-document.getElementById('bookingForm').addEventListener('submit',function(e){e.preventDefault();
-const v=id=>document.getElementById(id).value;
-const msg=`CAR BUYER ASSIST - New Booking%0AName: ${encodeURIComponent(v('name'))}%0APhone: ${encodeURIComponent(v('phone'))}%0ABudget: ${encodeURIComponent(v('budget'))}%0ACar Type: ${encodeURIComponent(v('type'))}%0AFuel: ${encodeURIComponent(v('fuel'))}%0AService: ${encodeURIComponent(v('service'))}%0ARequirements: ${encodeURIComponent(v('notes'))}`;
-window.open('https://wa.me/919629492551?text='+msg,'_blank');
-});
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Tamil",sans-serif;background:#f3f5f7;color:#182333;line-height:1.5}
+header{background:linear-gradient(130deg,#101c2c,#263c55);color:white;padding:22px 16px 32px}
+nav,.wrap{max-width:1050px;margin:auto}nav{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:900;letter-spacing:.6px}.brand b{color:#f4b942}
+a.btn,button{background:#f4b942;color:#17212b;border:0;padding:11px 16px;border-radius:9px;font-weight:800;text-decoration:none;cursor:pointer}
+.hero{max-width:1050px;margin:35px auto 0}.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:8px 0}.hero p{color:#e0e6ed}
+.wrap{padding:0 14px 35px}.panel{background:#fff;padding:18px;border-radius:14px;margin:18px 0;box-shadow:0 5px 20px #13253b0b}
+h2{margin:0 0 14px;font-size:23px}.filters,.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd3dc;border-radius:8px;font:inherit;background:white}label{font-size:13px;font-weight:700;display:block;margin-bottom:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.car{background:white;border-radius:13px;overflow:hidden;box-shadow:0 5px 18px #13253b10}.car img{width:100%;height:160px;object-fit:cover;background:#e5e9ed}.car .body{padding:14px}.car h3{margin:0 0 4px}.price{font-size:22px;font-weight:900;color:#a56a00}.meta{font-size:13px;color:#596777}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.small{font-size:12px;color:#687586}.hidden{display:none!important}.danger{background:#d94b4b;color:white}.secondary{background:#e7edf3;color:#17212b}
+footer{text-align:center;background:#101c2c;color:#dbe2ea;padding:22px;font-size:13px}
+</style></head><body>
+<header><nav><div class="brand">CAR <b>BUYER</b> ASSIST</div><a class="btn" href="https://wa.me/919629492551">WhatsApp</a></nav>
+<div class="hero"><div style="color:#f4b942;font-weight:bold">SALEM DISTRICT • TAMIL + ENGLISH</div><h1>உங்கள் Budget-க்கு ஏற்ற Used Car-ஐ கண்டுபிடியுங்கள்.</h1><p>Dealer car listings, budget filter மற்றும் buyer assistance — ஒரே இடத்தில்.</p></div></header>
+<main class="wrap">
+<section class="panel"><h2>Budget அடிப்படையில் Car தேடுங்கள்</h2><div class="filters">
+<div><label>Minimum Budget (₹)</label><input id="minBudget" type="number" placeholder="0"></div>
+<div><label>Maximum Budget (₹)</label><input id="maxBudget" type="number" placeholder="உதா: 500000"></div>
+<div><label>Brand / Model</label><input id="search" placeholder="Maruti, Swift..."></div>
+<div><label>Fuel</label><select id="fuelFilter"><option value="">All</option><option>Petrol</option><option>Diesel</option><option>CNG</option><option>Electric</option></select></div>
+</div><p class="small">Budget-ஐ ரூபாயில் உள்ளிடவும். உதாரணம்: ₹5 லட்சம் = 500000.</p></section>
+<section><h2>Available Cars</h2><div id="carList" class="cards"><p>Car listings ஏற்றப்படுகிறது...</p></div></section>
+<section class="panel"><h2>Admin Login</h2><p class="small">இந்த பகுதி Admin பயன்பாட்டிற்கு மட்டும்.</p>
+<div id="loginBox"><div class="fields"><div><label>Admin Email</label><input id="email" type="email" autocomplete="username"></div><div><label>Password</label><input id="password" type="password" autocomplete="current-password"></div></div><button id="loginBtn" style="margin-top:12px">Login</button><p id="loginMsg" class="small"></p></div>
+<div id="adminBox" class="hidden"><p id="adminWelcome"></p><button id="logoutBtn" class="secondary">Logout</button>
+<hr style="border:0;border-top:1px solid #e5e9ed;margin:18px 0">
+<h2 id="formTitle">புதிய Car Add செய்யுங்கள்</h2><form id="carForm"><input id="carId" type="hidden">
+<div class="fields">
+<div><label>Brand</label><input id="brand" required placeholder="Hyundai"></div>
+<div><label>Model / Variant</label><input id="model" required placeholder="Creta SX"></div>
+<div><label>Year</label><input id="year" type="number" required></div>
+<div><label>Asking Price (₹)</label><input id="price" type="number" required></div>
+<div><label>Kilometres Driven</label><input id="kms" type="number"></div>
+<div><label>Owner</label><select id="owner"><option>1st Owner</option><option>2nd Owner</option><option>3rd Owner</option><option>Other</option></select></div>
+<div><label>Fuel</label><select id="fuel"><option>Petrol</option><option>Diesel</option><option>CNG</option><option>Electric</option></select></div>
+<div><label>Transmission</label><select id="transmission"><option>Manual</option><option>Automatic</option></select></div>
+<div><label>Location</label><input id="location" value="Salem"></div>
+<div><label>Photo URL</label><input id="photo" type="url" placeholder="https://..."></div>
+</div><div style="margin-top:10px"><label>Additional Details</label><textarea id="details" placeholder="Insurance, service history, condition..."></textarea></div>
+<div class="actions"><button type="submit">Save Car</button><button type="button" id="cancelEdit" class="secondary">Clear</button></div><p id="saveMsg" class="small"></p>
+</form></div></section>
+</main><footer>© 2026 CAR BUYER ASSIST · Salem, Tamil Nadu</footer>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+// Firebase Console -> Project settings -> Your apps -> Web app: replace values below.
+const firebaseConfig = {
+  apiKey: "PASTE_API_KEY",
+  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
+  projectId: "PASTE_PROJECT_ID",
+  storageBucket: "PASTE_PROJECT_ID.appspot.com",
+  messagingSenderId: "PASTE_MESSAGING_SENDER_ID",
+  appId: "PASTE_APP_ID"
+};
+const configured = !Object.values(firebaseConfig).some(v=>String(v).startsWith("PASTE_"));
+let db=null,auth=null,allCars=[];
+const $=id=>document.getElementById(id);
+function money(n){return "₹"+Number(n||0).toLocaleString("en-IN")}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){
+ const min=Number($("minBudget").value||0),max=Number($("maxBudget").value||Infinity),term=$("search").value.toLowerCase(),fuel=$("fuelFilter").value;
+ const cars=allCars.filter(c=>Number(c.price)>=min&&Number(c.price)<=max&&(`${c.brand} ${c.model}`).toLowerCase().includes(term)&&(!fuel||c.fuel===fuel)&&c.status!=="Sold");
+ $("carList").innerHTML=cars.length?cars.map(c=>`<article class="car"><img src="${esc(c.photo||"")}" alt="${esc(c.brand)} ${esc(c.model)}" onerror="this.style.display='none'"><div class="body"><h3>${esc(c.brand)} ${esc(c.model)}</h3><div class="price">${money(c.price)}</div><div class="meta">${esc(c.year)} • ${Number(c.kms||0).toLocaleString("en-IN")} km • ${esc(c.fuel)} • ${esc(c.transmission)}</div><div class="meta">${esc(c.owner)} • ${esc(c.location||"Salem")}</div><p>${esc(c.details||"")}</p><div class="actions"><a class="btn" href="https://wa.me/919629492551?text=${encodeURIComponent("இந்த காரைப் பற்றி விவரம் வேண்டும்: "+c.brand+" "+c.model+" - "+money(c.price))}">Enquire on WhatsApp</a>${auth?.currentUser?`<button class="secondary" data-edit="${c.id}">Edit</button><button class="danger" data-delete="${c.id}">Delete</button><button class="secondary" data-sold="${c.id}">Mark Sold</button>`:""}</div></div></article>`).join(""):"<p>இந்த Budget-ல் தற்போது கார்கள் இல்லை. WhatsApp-ல் தொடர்பு கொள்ளுங்கள்.</p>";
+}
+async function loadCars(){if(!db){$("carList").innerHTML="<p>Admin அமைப்பு இன்னும் இணைக்கப்படவில்லை. Firebase setup முடிந்ததும் listings தோன்றும்.</p>";return}
+ try{const snap=await getDocs(query(collection(db,"cars"),orderBy("createdAt","desc")));allCars=snap.docs.map(d=>({id:d.id,...d.data()}));render()}catch(e){$("carList").innerHTML="<p>Car list load ஆகவில்லை. Firebase Firestore rules/setup சரிபார்க்கவும்.</p>";console.error(e)}}
+if(configured){const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);onAuthStateChanged(auth,u=>{$("loginBox").classList.toggle("hidden",!!u);$("adminBox").classList.toggle("hidden",!u);$("adminWelcome").textContent=u?"Admin login: "+u.email:"";render();});}
+else{$("loginMsg").textContent="Firebase இணைப்பு இன்னும் செய்யப்படவில்லை. SETUP_TAMIL.txt வழிமுறையைப் பின்பற்றுங்கள்.";$("loginBtn").disabled=true;}
+$("loginBtn").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value,$("password").value);$("loginMsg").textContent=""}catch(e){$("loginMsg").textContent="Login தோல்வி: "+e.message}};
+$("logoutBtn").onclick=()=>signOut(auth);
+$("carForm").onsubmit=async e=>{e.preventDefault();if(!auth?.currentUser)return;const data={brand:$("brand").value.trim(),model:$("model").value.trim(),year:Number($("year").value),price:Number($("price").value),kms:Number($("kms").value||0),owner:$("owner").value,fuel:$("fuel").value,transmission:$("transmission").value,location:$("location").value.trim(),photo:$("photo").value.trim(),details:$("details").value.trim(),status:"Available",updatedAt:Date.now()};
+try{if($("carId").value)await updateDoc(doc(db,"cars",$("carId").value),data);else await addDoc(collection(db,"cars"),{...data,createdAt:Date.now()});$("saveMsg").textContent="Car details சேமிக்கப்பட்டது."; $("carForm").reset();$("carId").value="";$("formTitle").textContent="புதிய Car Add செய்யுங்கள்";await loadCars()}catch(err){$("saveMsg").textContent="Save error: "+err.message}};
+$("cancelEdit").onclick=()=>{$("carForm").reset();$("carId").value="";$("formTitle").textContent="புதிய Car Add செய்யுங்கள்"};
+$("carList").onclick=async e=>{const edit=e.target.dataset.edit,del=e.target.dataset.delete,sold=e.target.dataset.sold;if(edit){const c=allCars.find(x=>x.id===edit);if(!c)return;for(const k of ["brand","model","year","price","kms","owner","fuel","transmission","location","photo","details"])$(k).value=c[k]??"";$("carId").value=c.id;$("formTitle").textContent="Car Details Edit";window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"})}
+if(del&&confirm("இந்த car listing-ஐ delete செய்யவா?")){await deleteDoc(doc(db,"cars",del));await loadCars()}
+if(sold){await updateDoc(doc(db,"cars",sold),{status:"Sold"});await loadCars()}};
+["minBudget","maxBudget","search","fuelFilter"].forEach(id=>$(id).addEventListener("input",render));
+loadCars();
 </script></body></html>
