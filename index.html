@@ -131,7 +131,7 @@ footer{background:var(--deep);color:#dbe6ef}
 <nav class="premium-nav">
  <a class="brand" href="#"><span class="brand-mark">⌁</span> CAR <b>BUYER</b> ASSIST</a>
  
- <div class="nav-actions"><a class="btn admin-nav" id="adminLoginTop" href="#adminLoginPanel">Admin Login</a><a class="btn whatsapp-nav" href="https://wa.me/916374316334">WhatsApp</a></div>
+ <div class="nav-actions"><button type="button" id="languageToggle" class="btn" aria-label="Switch language">தமிழ் / EN</button><a class="btn admin-nav" id="adminLoginTop" href="#adminLoginPanel">Admin Login</a><a class="btn whatsapp-nav" href="https://wa.me/916374316334">WhatsApp</a><a class="btn" href="tel:+916374316334">Call</a></div>
 </nav>
 <div class="hero premium-hero">
  <div class="hero-copy"><div class="hero-kicker">PREOWNED CARS&nbsp; | &nbsp;VERIFIED&nbsp; | &nbsp;BEST DEALS</div>
@@ -302,7 +302,7 @@ function render(){
  if(showOnlyFavourites)cars=cars.filter(c=>favouriteIds.includes(c.id));
  $("carList").innerHTML=cars.length?cars.map(c=>{
  const photos=[c.photo,...(Array.isArray(c.photos)?c.photos:[])].filter(Boolean);
- return '<article class="car"><div class="car-photo"><img data-gallery-main="'+esc(c.id)+'" src="'+esc(photos[0]||"")+'" alt="'+esc(c.brand)+' '+esc(c.model)+'" onerror="this.style.display=\'none\'">'+(c.verified?'<span class="verified-badge">✓ VERIFIED</span>':"")+(c.newArrival?'<span class="new-badge">NEW ARRIVAL</span>':"")+'</div>'+(photos.length>1?'<div class="photo-thumbs">'+photos.map((p,i)=>'<button type="button" class="photo-thumb" data-gallery-car="'+esc(c.id)+'" data-gallery-photo="'+i+'" aria-label="View photo '+(i+1)+'"><img src="'+esc(p)+'" alt="Photo '+(i+1)+'"></button>').join("")+'</div>':"")+'<div class="body"><h3>'+esc(c.brand)+' '+esc(c.model)+'</h3><div class="price">'+money(c.price)+'</div><div class="meta">'+esc(c.year)+' • '+Number(c.kms||0).toLocaleString("en-IN")+' km • '+esc(c.fuel)+' • '+esc(c.transmission)+'</div><div class="meta">'+esc(c.owner)+' • 📍 '+esc(c.location||"Location not added")+' • <b>'+esc(c.status||"Available")+'</b></div><div class="meta"><b>Service Record:</b> '+esc(c.serviceRecord||"Not specified")+'</div><div class="meta"><b>Tyre Condition:</b> '+esc(c.tyrePoint||"Not specified")+'</div><div class="meta"><b>Insurance:</b> '+esc(c.insuranceType||"Not specified")+(c.insuranceExpiry?" • Expiry: "+esc(c.insuranceExpiry):"")+'</div>'+(photos.length>1?'<div class="photo-count">📷 '+photos.length+' Photos</div>':"")+'<p>'+esc(c.details||"")+'</p><div class="actions"><a class="btn" href="https://wa.me/916374316334?text='+encodeURIComponent("இந்த காரைப் பற்றி விவரம் வேண்டும்: "+c.brand+" "+c.model+" - "+money(c.price))+'">Enquire on WhatsApp</a><button class="secondary" data-fav="'+c.id+'">'+(favouriteIds.includes(c.id)?"♥ Saved":"♡ Save")+'</button><button class="secondary" data-compare="'+c.id+'">'+(compareIds.includes(c.id)?"✓ Compared":"⇄ Compare")+'</button>'+(auth?.currentUser?'<button class="secondary" data-edit="'+c.id+'">Edit</button><button class="danger" data-delete="'+c.id+'">Delete</button>'+(c.status!=="Reserved"?'<button class="secondary" data-reserve="'+c.id+'">Mark Reserved</button>':"")+(c.status!=="Sold"?'<button class="secondary" data-sold="'+c.id+'">Mark Sold</button>':""):"")+'</div></div></article>';
+ return '<article class="car"><div class="car-photo"><img data-gallery-main="'+esc(c.id)+'" src="'+esc(photos[0]||"")+'" alt="'+esc(c.brand)+' '+esc(c.model)+'" onerror="this.style.display=\'none\'">'+(c.verified?'<span class="verified-badge">✓ VERIFIED</span>':"")+(c.newArrival?'<span class="new-badge">NEW ARRIVAL</span>':"")+'</div>'+(photos.length>1?'<div class="photo-thumbs">'+photos.map((p,i)=>'<button type="button" class="photo-thumb" data-gallery-car="'+esc(c.id)+'" data-gallery-photo="'+i+'" aria-label="View photo '+(i+1)+'"><img src="'+esc(p)+'" alt="Photo '+(i+1)+'"></button>').join("")+'</div>':"")+'<div class="body"><h3>'+esc(c.brand)+' '+esc(c.model)+'</h3><div class="price">'+money(c.price)+'</div><div class="meta">'+esc(c.year)+' • '+Number(c.kms||0).toLocaleString("en-IN")+' km • '+esc(c.fuel)+' • '+esc(c.transmission)+'</div><div class="meta">'+esc(c.owner)+' • 📍 '+esc(c.location||"Location not added")+' • <b>'+esc(c.status||"Available")+'</b></div><div class="meta"><b>Service Record:</b> '+esc(c.serviceRecord||"Not specified")+'</div><div class="meta"><b>Tyre Condition:</b> '+esc(c.tyrePoint||"Not specified")+'</div><div class="meta"><b>Insurance:</b> '+esc(c.insuranceType||"Not specified")+(c.insuranceExpiry?" • Expiry: "+esc(c.insuranceExpiry):"")+'</div>'+(photos.length>1?'<div class="photo-count">📷 '+photos.length+' Photos</div>':"")+'<p>'+esc(c.details||"")+'</p><div class="actions"><a class="btn" href="https://wa.me/916374316334?text='+encodeURIComponent("இந்த காரைப் பற்றி விவரம் வேண்டும்: "+c.brand+" "+c.model+" - "+money(c.price))+'" target="_blank" rel="noopener">WhatsApp Enquiry</a><a class="btn secondary" href="tel:+916374316334">Call Now</a><button class="secondary" data-fav="'+c.id+'">'+(favouriteIds.includes(c.id)?"♥ Saved":"♡ Save")+'</button><button class="secondary" data-compare="'+c.id+'">'+(compareIds.includes(c.id)?"✓ Compared":"⇄ Compare")+'</button>'+(auth?.currentUser?'<button class="secondary" data-edit="'+c.id+'">Edit</button><button class="danger" data-delete="'+c.id+'">Delete</button>'+(c.status!=="Reserved"?'<button class="secondary" data-reserve="'+c.id+'">Mark Reserved</button>':"")+(c.status!=="Sold"?'<button class="secondary" data-sold="'+c.id+'">Mark Sold</button>':""):"")+'</div></div></article>';
  }).join(""):"<p>இந்த Filter-ல் தற்போது கார்கள் இல்லை. WhatsApp-ல் தொடர்பு கொள்ளுங்கள்.</p>";
  renderCompare();
 }
@@ -387,4 +387,33 @@ const viewCarsBtn=document.getElementById("viewCarsBtn");viewCarsBtn?.addEventLi
 const adminLoginTop=document.getElementById("adminLoginTop");adminLoginTop?.addEventListener("click",e=>{e.preventDefault();const panel=document.getElementById("adminLoginPanel");panel?.classList.remove("hidden");panel?.scrollIntoView({behavior:"smooth",block:"start"});});
 
 loadCars();
-</script></body></html>
+</script>
+/* Tamil / English quick language switch */
+(function(){
+ const copy={
+  en:{open:"AVAILABLE CARS →",admin:"Admin Login",login:"Login",logout:"Logout",dash:"Admin Dashboard",enquiry:"Customer Enquiry Management",recent:"Recent Customer Enquiries",sales:"Sold Car & Sales Entry",report:"Monthly Sales Report",car:"Add / Edit Car Details",available:"Available Used Cars",budget:"Search Cars by Budget",saveEnquiry:"Save Enquiry",clear:"Clear",saveSale:"Save Sale Details",saveCar:"Save Car",whatsapp:"WhatsApp Enquiry",call:"Call Now"},
+  ta:{open:"கிடைக்கும் கார்கள் →",admin:"நிர்வாகி உள்நுழைவு",login:"உள்நுழைவு",logout:"வெளியேறு",dash:"நிர்வாக டாஷ்போர்டு",enquiry:"வாடிக்கையாளர் விசாரணை மேலாண்மை",recent:"சமீபத்திய வாடிக்கையாளர் விசாரணைகள்",sales:"விற்பனை பதிவு",report:"மாதாந்திர விற்பனை அறிக்கை",car:"கார் விவரங்களைச் சேர்க்க / திருத்த",available:"விற்பனைக்கு உள்ள பயன்படுத்திய கார்கள்",budget:"பட்ஜெட் அடிப்படையில் கார்களைத் தேடுங்கள்",saveEnquiry:"விசாரணையைச் சேமிக்கவும்",clear:"அழிக்கவும்",saveSale:"விற்பனை விவரங்களைச் சேமிக்கவும்",saveCar:"காரைச் சேமிக்கவும்",whatsapp:"WhatsApp விசாரணை",call:"அழைக்கவும்"}
+ };
+ let lang="ta";
+ function apply(next){
+  lang=next;const t=copy[lang];
+  const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value};
+  set("openAvailableCars",t.open);set("adminLoginTop",t.admin);set("loginBtn",t.login);set("logoutBtn",t.logout);
+  set("languageToggle",lang==="ta"?"EN / தமிழ்":"தமிழ் / EN");
+  const dash=document.querySelector("#adminBox section[aria-label='Admin dashboard'] h2");if(dash)dash.textContent=t.dash;
+  const formHeading=id=>{const el=document.getElementById(id);if(el&&el.previousElementSibling)el.previousElementSibling.textContent=t[id]};
+  formHeading("enquiryForm");formHeading("enquiryList");formHeading("saleForm");formHeading("salesReport");
+  set("formTitle",t.car);
+  const av=document.querySelector("#availableCars > h2");if(av)av.textContent=t.available;
+  const bud=document.querySelector("#availableCars .panel h2");if(bud)bud.textContent=t.budget;
+  const saveEnq=document.querySelector("#enquiryForm button[type=submit]");if(saveEnq)saveEnq.textContent=t.saveEnquiry;
+  set("clearEnquiry",t.clear);const saveSale=document.querySelector("#saleForm button[type=submit]");if(saveSale)saveSale.textContent=t.saveSale;
+  set("clearSale",t.clear);const saveCar=document.querySelector("#carForm button[type=submit]");if(saveCar)saveCar.textContent=t.saveCar;
+  document.querySelectorAll(".car .actions a[href^='https://wa.me/']").forEach(el=>el.textContent=t.whatsapp);
+  document.querySelectorAll(".car .actions a[href^='tel:']").forEach(el=>el.textContent=t.call);
+  document.documentElement.lang=lang;
+ }
+ document.getElementById("languageToggle")?.addEventListener("click",()=>apply(lang==="ta"?"en":"ta"));
+ apply("ta");
+})();
+</body></html>
