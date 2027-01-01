@@ -441,4 +441,51 @@ loadCars();
  if(saved==="ta"||saved==="en"){apply(saved);closeChooser()}else{openChooser()}
 })();
 </script>
+
+<script>
+/* Complete bilingual text layer: translates static and newly rendered labels safely. */
+(function(){
+ const pairs=[
+ ["Find Your Perfect","உங்களுக்கான சரியான காரைத் தேர்வு செய்யுங்கள்"],
+ ["Used Car","பயன்படுத்திய கார்"],["PREOWNED CARS | VERIFIED | BEST DEALS","பயன்படுத்திய கார்கள் | சரிபார்க்கப்பட்டவை | சிறந்த விலைகள்"],
+ ["TAMIL NADU","தமிழ்நாடு"],["AVAILABLE CARS →","கிடைக்கும் கார்கள் →"],
+ ["Verified Cars","சரிபார்க்கப்பட்ட கார்கள்"],["Quality Checked","தரம் பரிசோதிக்கப்பட்டது"],
+ ["Inspection Support","ஆய்வு உதவி"],["Pre-Buy Inspection","வாங்கும் முன் ஆய்வு"],
+ ["Transparent Details","வெளிப்படையான விவரங்கள்"],["No Hidden Information","மறைக்கப்பட்ட தகவல்கள் இல்லை"],
+ ["Best Deals","சிறந்த சலுகைகள்"],["Value for Your Money","உங்கள் பணத்திற்கு ஏற்ற மதிப்பு"],
+ ["Buy with Confidence","நம்பிக்கையுடன் வாங்குங்கள்"],["Expert Assistance","நிபுணர் உதவி"],
+ ["Available Used Cars","விற்பனைக்கு உள்ள பயன்படுத்திய கார்கள்"],["Budget அடிப்படையில் Car தேடுங்கள்","பட்ஜெட் அடிப்படையில் கார்களைத் தேடுங்கள்"],
+ ["Minimum Budget (₹)","குறைந்தபட்ச பட்ஜெட் (₹)"],["Maximum Budget (₹)","அதிகபட்ச பட்ஜெட் (₹)"],
+ ["Brand / Model","பிராண்ட் / மாடல்"],["Fuel","எரிபொருள்"],["Transmission","கியர் வகை"],["All","அனைத்தும்"],
+ ["Petrol","பெட்ரோல்"],["Diesel","டீசல்"],["Manual","மேனுவல்"],["Automatic","ஆட்டோமேட்டிக்"],
+ ["Latest First","புதியவை முதலில்"],["Price: Low to High","குறைந்த விலை முதல் அதிக விலை வரை"],["Price: High to Low","அதிக விலை முதல் குறைந்த விலை வரை"],["Newest Year","புதிய மாடல் ஆண்டு"],
+ ["♥ Favourites","♥ விருப்பமானவை"],["Clear Compare","ஒப்பீட்டை நீக்கு"],
+ ["Admin Login","நிர்வாகி உள்நுழைவு"],["Admin Email","நிர்வாகி மின்னஞ்சல்"],["Password","கடவுச்சொல்"],["Login","உள்நுழைவு"],["Logout","வெளியேறு"],
+ ["Admin Dashboard","நிர்வாகக் கட்டுப்பாட்டு பலகை"],["Total Listings","மொத்த பட்டியல்கள்"],["Available Cars","விற்பனைக்கு உள்ள கார்கள்"],["Sold Cars","விற்கப்பட்ட கார்கள்"],["Reserved Cars","முன்பதிவு செய்யப்பட்ட கார்கள்"],["Inventory Value","கையிருப்பு மதிப்பு"],["Total Enquiries","மொத்த விசாரணைகள்"],["Follow-ups Due","தொடர்பு கொள்ள வேண்டியவை"],["This Month Sales","இந்த மாத விற்பனை"],["This Month Profit","இந்த மாத லாபம்"],
+ ["Download Data Backup","தரவு காப்புப்பிரதியைப் பதிவிறக்க"],["Recent Car Listings","சமீபத்திய கார் பட்டியல்கள்"],["Customer Enquiry Management","வாடிக்கையாளர் விசாரணை மேலாண்மை"],["Customer Name","வாடிக்கையாளர் பெயர்"],["Mobile Number","கைபேசி எண்"],["Interested Car","விருப்பமான கார்"],["Select car","காரைத் தேர்வு செய்யுங்கள்"],["Enquiry Status","விசாரணை நிலை"],["New","புதியது"],["Follow-up","மீண்டும் தொடர்பு"],["Interested","ஆர்வம் உள்ளது"],["Booked","முன்பதிவு"],["Not Interested","ஆர்வம் இல்லை"],["Next Follow-up Date","அடுத்த தொடர்பு தேதி"],["Advance Paid (₹)","முன்பணம் செலுத்தியது (₹)"],["Follow-up Notes","தொடர்பு குறிப்புகள்"],["Save Enquiry","விசாரணையைச் சேமிக்கவும்"],["Clear","அழிக்கவும்"],["Recent Customer Enquiries","சமீபத்திய வாடிக்கையாளர் விசாரணைகள்"],
+ ["Search Customer / Mobile / Car","வாடிக்கையாளர் / கைபேசி / கார் தேடல்"],["Filter Status","நிலையை வடிகட்டு"],["All statuses","அனைத்து நிலைகளும்"],["Follow-up Due","தொடர்பு கொள்ள வேண்டிய தேதி"],["All dates","அனைத்து தேதிகளும்"],["Due / Overdue","நிலுவை / காலக்கெடு கடந்தது"],["Upcoming","வரவிருப்பவை"],["No date","தேதி இல்லை"],
+ ["Sold Car & Sales Entry","விற்கப்பட்ட கார் மற்றும் விற்பனை பதிவு"],["Sold Car","விற்கப்பட்ட கார்"],["Select sold car","விற்கப்பட்ட காரைத் தேர்வு செய்யுங்கள்"],["Sale Price (₹)","விற்பனை விலை (₹)"],["Purchase Cost (₹)","வாங்கிய விலை (₹)"],["Sold Date","விற்பனை தேதி"],["Save Sale Details","விற்பனை விவரங்களைச் சேமிக்கவும்"],["Monthly Sales Report","மாதாந்திர விற்பனை அறிக்கை"],
+ ["Add / Edit Car Details","கார் விவரங்களைச் சேர்க்க / திருத்த"],["Brand","பிராண்ட்"],["Model / Variant","மாடல் / வேரியண்ட்"],["Year","ஆண்டு"],["Asking Price (₹)","கேட்கப்படும் விலை (₹)"],["Kilometres Driven","ஓடிய கிலோமீட்டர்"],["Owner","உரிமையாளர்"],["District / Town (மாவட்டம் / ஊர்)","மாவட்டம் / ஊர்"],["Service Record","சர்வீஸ் பதிவு"],["Tyre Condition","டயர் நிலை"],["Insurance Type","காப்பீட்டு வகை"],["Insurance Expiry Date","காப்பீடு முடியும் தேதி"],["Stock Status","கையிருப்பு நிலை"],["Car Photos — மொபைல் Gallery-யிலிருந்து தேர்வு செய்யுங்கள் (அதிகபட்சம் 10)","கார் புகைப்படங்கள் — மொபைல் கேலரியிலிருந்து தேர்வு செய்யுங்கள் (அதிகபட்சம் 10)"],["Additional Details","கூடுதல் விவரங்கள்"],["Save Car","காரைச் சேமிக்கவும்"],["Cancel","ரத்து செய்"],["WhatsApp Enquiry","WhatsApp விசாரணை"],["Call Now","இப்போது அழைக்கவும்"],["Verified Car","சரிபார்க்கப்பட்ட கார்"],["New Arrival","புதிய வரவு"],["Insurance, service history, condition...","காப்பீடு, சர்வீஸ் வரலாறு, காரின் நிலை..."],
+ ["Budget-ஐ ரூபாயில் உள்ளிடவும். உதாரணம்: ₹5 லட்சம் = 500000. CAR BUYER ASSIST மூலம் நேரடியாக நிர்வகிக்கப்படும் கார் Listing-கள் மட்டுமே.","பட்ஜெட்டை ரூபாயில் உள்ளிடவும். உதாரணம்: ₹5 லட்சம் = 500000. CAR BUYER ASSIST நிர்வகிக்கும் கார் பட்டியல்கள் மட்டுமே."],
+ ["WhatsApp மூலம் உதவி பெற","WhatsApp மூலம் உதவி பெறுங்கள்"],["Choose Your Language","உங்கள் மொழியைத் தேர்வு செய்யுங்கள்"],["Select your preferred language","உங்களுக்கு விருப்பமான மொழியைத் தேர்வு செய்யுங்கள்"],["Continue in English","ஆங்கிலத்தில் தொடரவும்"],["தமிழில் தொடரவும்","தமிழில் தொடரவும்"]
+ ];
+ const enToTa=new Map(pairs),taToEn=new Map(pairs.map(([a,b])=>[b,a]));
+ let current=localStorage.getItem("cba_language")==="en"?"en":"ta";
+ function translate(){
+  const dict=current==="en"?taToEn:enToTa;
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(n=>{const raw=n.nodeValue,trim=raw.trim();if(dict.has(trim))n.nodeValue=raw.replace(trim,dict.get(trim));});
+  document.querySelectorAll("input[placeholder],textarea[placeholder],button[aria-label],input[aria-label]").forEach(el=>{
+   ["placeholder","aria-label"].forEach(a=>{const v=el.getAttribute(a);if(v&&dict.has(v))el.setAttribute(a,dict.get(v));});
+  });
+  document.documentElement.lang=current;
+ }
+ document.querySelectorAll("#languageChooser [data-language]").forEach(b=>b.addEventListener("click",()=>{current=b.dataset.language;setTimeout(translate,0);}));
+ const observer=new MutationObserver(()=>translate());
+ observer.observe(document.body,{childList:true,subtree:true,characterData:true});
+ window.addEventListener("storage",e=>{if(e.key==="cba_language"){current=e.newValue||"ta";translate();}});
+ translate();
+})();
+</script>
 </body></html>
