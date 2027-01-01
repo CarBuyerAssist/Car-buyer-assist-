@@ -131,7 +131,7 @@ footer{background:var(--deep);color:#dbe6ef}
 <nav class="premium-nav">
  <a class="brand" href="#"><span class="brand-mark">⌁</span> CAR <b>BUYER</b> ASSIST</a>
  
- <div class="nav-actions"><button type="button" id="languageToggle" class="btn" aria-label="Switch language">தமிழ் / EN</button><a class="btn admin-nav" id="adminLoginTop" href="#adminLoginPanel">Admin Login</a><a class="btn whatsapp-nav" href="https://wa.me/916374316334">WhatsApp</a><a class="btn" href="tel:+916374316334">Call</a></div>
+ <div class="nav-actions"><a class="btn admin-nav" id="adminLoginTop" href="#adminLoginPanel">Admin Login</a><a class="btn whatsapp-nav" href="https://wa.me/916374316334">WhatsApp</a><a class="btn" href="tel:+916374316334">Call</a></div>
 </nav>
 <div class="hero premium-hero">
  <div class="hero-copy"><div class="hero-kicker">PREOWNED CARS&nbsp; | &nbsp;VERIFIED&nbsp; | &nbsp;BEST DEALS</div>
@@ -389,58 +389,8 @@ const adminLoginTop=document.getElementById("adminLoginTop");adminLoginTop?.addE
 loadCars();
 </script>
 <style>
-.language-overlay[hidden]{display:none!important}\n.language-overlay{position:fixed;inset:0;z-index:9999;background:rgba(4,18,34,.78);display:flex;align-items:center;justify-content:center;padding:20px}
-.language-dialog{width:min(420px,100%);background:#fff;border-radius:20px;padding:26px;box-shadow:0 20px 60px #0005;text-align:center;color:#13253a}
-.language-dialog h2{margin:0 0 8px;font-size:25px}.language-dialog p{margin:0 0 20px;color:#64748b}
-.language-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.language-option{padding:18px 10px;border:2px solid #dbe5ed;border-radius:14px;background:#f7fafc;color:#13253a;font-size:18px;font-weight:900;cursor:pointer}
-.language-option:hover{border-color:#087d76;background:#eaf8f6}
-.language-option span{display:block;font-size:12px;font-weight:600;color:#64748b;margin-top:5px}
-</style>
-<div id="languageChooser" class="language-overlay" role="dialog" aria-modal="true" aria-labelledby="languageTitle" hidden>
- <div class="language-dialog">
-  <h2 id="languageTitle">Choose Your Language</h2>
-  <p>மொழியைத் தேர்வு செய்யுங்கள் / Select your preferred language</p>
-  <div class="language-options">
-   <button type="button" class="language-option" data-language="ta">தமிழ்<span>தமிழில் தொடரவும்</span></button>
-   <button type="button" class="language-option" data-language="en">English<span>Continue in English</span></button>
-  </div>
- </div>
-</div>
-<script>
-(function(){
- const copy={
-  en:{open:"AVAILABLE CARS →",admin:"Admin Login",login:"Login",logout:"Logout",dash:"Admin Dashboard",enquiry:"Customer Enquiry Management",recent:"Recent Customer Enquiries",sales:"Sold Car & Sales Entry",report:"Monthly Sales Report",car:"Add / Edit Car Details",available:"Available Used Cars",budget:"Search Cars by Budget",saveEnquiry:"Save Enquiry",clear:"Clear",saveSale:"Save Sale Details",saveCar:"Save Car",whatsapp:"WhatsApp Enquiry",call:"Call Now",language:"Change Language"},
-  ta:{open:"கிடைக்கும் கார்கள் →",admin:"நிர்வாகி உள்நுழைவு",login:"உள்நுழைவு",logout:"வெளியேறு",dash:"நிர்வாக டாஷ்போர்டு",enquiry:"வாடிக்கையாளர் விசாரணை மேலாண்மை",recent:"சமீபத்திய வாடிக்கையாளர் விசாரணைகள்",sales:"விற்பனை பதிவு",report:"மாதாந்திர விற்பனை அறிக்கை",car:"கார் விவரங்களைச் சேர்க்க / திருத்த",available:"விற்பனைக்கு உள்ள பயன்படுத்திய கார்கள்",budget:"பட்ஜெட் அடிப்படையில் கார்களைத் தேடுங்கள்",saveEnquiry:"விசாரணையைச் சேமிக்கவும்",clear:"அழிக்கவும்",saveSale:"விற்பனை விவரங்களைச் சேமிக்கவும்",saveCar:"காரைச் சேமிக்கவும்",whatsapp:"WhatsApp விசாரணை",call:"அழைக்கவும்",language:"மொழியை மாற்றவும்"}
- };
- let lang="ta";
- function apply(next){
-  lang=next;const t=copy[lang];
-  const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value};
-  set("openAvailableCars",t.open);set("adminLoginTop",t.admin);set("loginBtn",t.login);set("logoutBtn",t.logout);
-  set("languageToggle",t.language+" ▼");
-  const dash=document.querySelector("#adminBox section[aria-label='Admin dashboard'] h2");if(dash)dash.textContent=t.dash;
-  const heading=(selector,value)=>{const el=document.querySelector(selector);if(el)el.textContent=value};
-  const setPreviousHeading=(id,value)=>{const el=document.getElementById(id);if(el&&el.previousElementSibling)el.previousElementSibling.textContent=value};
-  setPreviousHeading("enquiryForm",t.enquiry);setPreviousHeading("enquiryList",t.recent);setPreviousHeading("saleForm",t.sales);setPreviousHeading("salesReport",t.report);
-  set("formTitle",t.car);heading("#availableCars > h2",t.available);heading("#availableCars .panel h2",t.budget);
-  const saveEnq=document.querySelector("#enquiryForm button[type=submit]");if(saveEnq)saveEnq.textContent=t.saveEnquiry;
-  set("clearEnquiry",t.clear);const saveSale=document.querySelector("#saleForm button[type=submit]");if(saveSale)saveSale.textContent=t.saveSale;
-  set("clearSale",t.clear);const saveCar=document.querySelector("#carForm button[type=submit]");if(saveCar)saveCar.textContent=t.saveCar;
-  document.querySelectorAll(".car .actions a[href^='https://wa.me/']").forEach(el=>el.textContent=t.whatsapp);
-  document.querySelectorAll(".car .actions a[href^='tel:']").forEach(el=>el.textContent=t.call);
-  document.documentElement.lang=lang;
-  localStorage.setItem("cba_language",lang);
- }
- const chooser=document.getElementById("languageChooser");
- function openChooser(){chooser.hidden=false}
- function closeChooser(){chooser.hidden=true}
- document.getElementById("languageToggle")?.addEventListener("click",openChooser);
- chooser.querySelectorAll("[data-language]").forEach(btn=>btn.addEventListener("click",()=>{apply(btn.dataset.language);closeChooser()}));
- const saved=localStorage.getItem("cba_language");
- if(saved==="ta"||saved==="en"){apply(saved)}else{apply("ta")}closeChooser();
-})();
-</script>
+.language-overlay[hidden]{display:none!important}\n</style>
+
 
 
 </body></html>
